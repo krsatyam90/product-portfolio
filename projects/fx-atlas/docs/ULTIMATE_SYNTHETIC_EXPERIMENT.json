@@ -1,0 +1,157 @@
+{
+  "models": [
+    {
+      "model": "Logistic",
+      "auc": 0.5407679277244495,
+      "brier": 0.2549438942032285,
+      "accuracy": 0.5204460966542751,
+      "samples": 269
+    },
+    {
+      "model": "Gradient boosting",
+      "auc": 0.552540937323546,
+      "brier": 0.26578264053171086,
+      "accuracy": 0.5353159851301115,
+      "samples": 269
+    },
+    {
+      "model": "XGBoost",
+      "auc": 0.5268492377188029,
+      "brier": 0.2599558375617786,
+      "accuracy": 0.5018587360594795,
+      "samples": 269
+    },
+    {
+      "model": "LightGBM",
+      "auc": 0.5293337097684924,
+      "brier": 0.2662729077750242,
+      "accuracy": 0.5018587360594795,
+      "samples": 269
+    },
+    {
+      "model": "Constant prior",
+      "auc": 0.5,
+      "brier": 0.25563871841679703,
+      "accuracy": 0.4275092936802974,
+      "samples": 269
+    },
+    {
+      "model": "LSTM",
+      "auc": 0.5738001129305477,
+      "brier": 0.247761093889476,
+      "accuracy": 0.5427509293680297,
+      "samples": 269
+    },
+    {
+      "model": "GRU",
+      "auc": 0.600677583286279,
+      "brier": 0.2453021856738715,
+      "accuracy": 0.5613382899628253,
+      "samples": 269
+    },
+    {
+      "model": "Transformer",
+      "auc": 0.5066064370412197,
+      "brier": 0.2506122153403281,
+      "accuracy": 0.5353159851301115,
+      "samples": 269
+    }
+  ],
+  "train": 643,
+  "calibration": 161,
+  "test": 269,
+  "test_start": "2024-02-16T14:00:00+00:00",
+  "test_end": "2024-03-04T18:00:00+00:00",
+  "input_sha256": "afecb76d631445c0381eba84b63c9ac24220c38d7fc7aeed58bbc683b434c5fd",
+  "interval": {
+    "nominal": 0.9,
+    "half_width": 0.0012445770557074631,
+    "coverage": 0.8909774436090225,
+    "n": 266
+  },
+  "ewma_hourly_vol": 0.0007852366153401253,
+  "arena": [
+    {
+      "name": "Fixed ML baseline",
+      "equity": 10009.771714747207,
+      "return_pct": 0.09771714747206506,
+      "max_drawdown_pct": 0.27244222210607294,
+      "trade_count": 7,
+      "win_rate": 42.857142857142854,
+      "profit_factor": 1.328163825945113,
+      "open_position": null,
+      "halt": false,
+      "day_halt": false,
+      "paused": false,
+      "expectancy": 1.3959592496006208,
+      "sharpe_per_bar": 0.01992498493913724,
+      "sortino_per_bar": 0.027663040959267606
+    },
+    {
+      "name": "Adaptive challenger",
+      "equity": 10014.55570073763,
+      "return_pct": 0.14555700737630684,
+      "max_drawdown_pct": 0.1304495607278633,
+      "trade_count": 4,
+      "win_rate": 25.0,
+      "profit_factor": 1.9342530586223492,
+      "open_position": null,
+      "halt": false,
+      "day_halt": false,
+      "paused": false,
+      "expectancy": 3.638925184407366,
+      "sharpe_per_bar": 0.04093038046362855,
+      "sortino_per_bar": 0.059199442445610484
+    },
+    {
+      "name": "Trend baseline",
+      "equity": 10129.289711301617,
+      "return_pct": 1.292897113016167,
+      "max_drawdown_pct": 0.38167847330560223,
+      "trade_count": 24,
+      "win_rate": 54.166666666666664,
+      "profit_factor": 2.2148671001025244,
+      "open_position": null,
+      "halt": false,
+      "day_halt": false,
+      "paused": false,
+      "expectancy": 5.3870713042340626,
+      "sharpe_per_bar": 0.1348718736053399,
+      "sortino_per_bar": 0.21062676092981597
+    },
+    {
+      "name": "Range baseline",
+      "equity": 9738.53364287857,
+      "return_pct": -2.614663571214293,
+      "max_drawdown_pct": 2.860697492319675,
+      "trade_count": 26,
+      "win_rate": 19.23076923076923,
+      "profit_factor": 0.08499458217804805,
+      "open_position": null,
+      "halt": false,
+      "day_halt": false,
+      "paused": false,
+      "expectancy": -10.056398350824221,
+      "sharpe_per_bar": -0.31879511800379856,
+      "sortino_per_bar": -0.34138040553036597
+    },
+    {
+      "name": "No trade",
+      "equity": 10000,
+      "return_pct": 0.0,
+      "max_drawdown_pct": 0,
+      "trade_count": 0,
+      "win_rate": null,
+      "profit_factor": null,
+      "open_position": null,
+      "halt": false,
+      "day_halt": false,
+      "paused": false,
+      "expectancy": null,
+      "sharpe_per_bar": null,
+      "sortino_per_bar": null
+    }
+  ],
+  "unavailable": [],
+  "note": "Exploratory fixed holdout; no tuning on test or automatic promotion. Conformal coverage not guaranteed under dependence or drift. Price-only replay, no historical news or actual spread."
+}

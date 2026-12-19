@@ -1,0 +1,126 @@
+{
+  "source": "Synthetic examples; not actual customer reports",
+  "count": 25,
+  "clusters": [
+    {
+      "terms": [
+        "status",
+        "synchronize",
+        "synchronize battery",
+        "app",
+        "app fails"
+      ],
+      "count": 5,
+      "examples": [
+        {
+          "id": "DEMO-1-0",
+          "text": "Charging app fails to synchronize battery status. Repeated issue during commute"
+        },
+        {
+          "id": "DEMO-1-1",
+          "text": "Charging app fails to synchronize battery status. Reported after recent update"
+        },
+        {
+          "id": "DEMO-1-2",
+          "text": "Charging app fails to synchronize battery status. Issue resolved after restart"
+        }
+      ]
+    },
+    {
+      "terms": [
+        "disconnects calls",
+        "bluetooth",
+        "disconnects",
+        "calls",
+        "bluetooth disconnects"
+      ],
+      "count": 5,
+      "examples": [
+        {
+          "id": "DEMO-0-0",
+          "text": "Bluetooth disconnects during calls. Repeated issue during commute"
+        },
+        {
+          "id": "DEMO-0-1",
+          "text": "Bluetooth disconnects during calls. Reported after recent update"
+        },
+        {
+          "id": "DEMO-0-2",
+          "text": "Bluetooth disconnects during calls. Issue resolved after restart"
+        }
+      ]
+    },
+    {
+      "terms": [
+        "software update",
+        "route freezes",
+        "software",
+        "freezes software",
+        "navigation"
+      ],
+      "count": 5,
+      "examples": [
+        {
+          "id": "DEMO-2-0",
+          "text": "Navigation route freezes after software update. Repeated issue during commute"
+        },
+        {
+          "id": "DEMO-2-1",
+          "text": "Navigation route freezes after software update. Reported after recent update"
+        },
+        {
+          "id": "DEMO-2-2",
+          "text": "Navigation route freezes after software update. Issue resolved after restart"
+        }
+      ]
+    },
+    {
+      "terms": [
+        "weather",
+        "unexpectedly cold",
+        "unexpectedly",
+        "cold",
+        "cold weather"
+      ],
+      "count": 5,
+      "examples": [
+        {
+          "id": "DEMO-3-0",
+          "text": "Range estimate drops unexpectedly in cold weather. Repeated issue during commute"
+        },
+        {
+          "id": "DEMO-3-1",
+          "text": "Range estimate drops unexpectedly in cold weather. Reported after recent update"
+        },
+        {
+          "id": "DEMO-3-2",
+          "text": "Range estimate drops unexpectedly in cold weather. Issue resolved after restart"
+        }
+      ]
+    },
+    {
+      "terms": [
+        "stops phone",
+        "stops",
+        "phone reconnects",
+        "phone",
+        "playback stops"
+      ],
+      "count": 5,
+      "examples": [
+        {
+          "id": "DEMO-4-0",
+          "text": "Media playback stops when phone reconnects. Repeated issue during commute"
+        },
+        {
+          "id": "DEMO-4-1",
+          "text": "Media playback stops when phone reconnects. Reported after recent update"
+        },
+        {
+          "id": "DEMO-4-2",
+          "text": "Media playback stops when phone reconnects. Issue resolved after restart"
+        }
+      ]
+    }
+  ]
+}

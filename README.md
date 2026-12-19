@@ -1,35 +1,31 @@
 # Kumar Satyam Tanti
+**AI engineering and product management · Bengaluru**
 
-**AI & Technical Product Management Portfolio**
+I build prototypes to explore decisions in payments, automotive software and AI products. Each study identifies what evidence would change my recommendation.
 
-My background is in machine learning engineering. I’m interested in how teams decide when an AI feature is ready to ship, how people use it when the model gets something wrong, and which outcomes are worth measuring.
+## Featured project — ClearTrace
 
-This interactive portfolio brings together five case studies, a downloadable résumé and a searchable guide to my work.
+What should a payment app show when a bank confirms a debit but the card issuer has yet to confirm the credit?
 
-## Explore the case studies
+[Open the eight-page case study](projects/cleartrace/case-study.pdf) · [Explore the code and tests](projects/cleartrace) · [Review the metric query](projects/cleartrace/metrics.sql)
 
-| Project | Product question | Format |
+[![ClearTrace payment timeline, receipt redesign, operations workflow and synthetic experiment](projects/cleartrace/preview.png)](projects/cleartrace/case-study.pdf)
+
+With capacity for 50 reviews, the model identified 34 repeat attempts versus 19 for oldest first. It still missed 111 of 145 attempts. That is why I would give every customer the clearer receipt. These are synthetic results and do not measure avoided losses.
+
+## Project directory
+
+| Project | Product decision | Evidence |
 | --- | --- | --- |
-| **EvalOps** | When should a team hold back an AI release, even if its average score improves? | Release decision exercise using synthetic data |
-| **AutoPulse AI** | Which vehicle reliability signals should an operations team investigate first? | Automotive dashboard prototype |
-| **First Task** | How could an Odia-speaking worker learn a first transcription task on a phone? | Mobile onboarding concept |
-| **CareerBridge AI** | How can a career switcher turn a skill gap into a practical next project? | Career development concept |
-| **FX Atlas** | How can a user review market signals and test an idea before risking money? | Research and paper trading prototype |
+| [ClearTrace](projects/cleartrace) | Which unresolved payments should an analyst review first? | Offline demo, SQL, simulated model comparison |
+| [AutoPulse AI](projects/autopulse) | Which infotainment issues should block a release? | Local prototype, synthetic telemetry, API tests |
+| [FX Atlas](projects/fx-atlas) | When should a research tool withhold a signal? | Paper simulation, data checks, no broker execution |
+| [EvalOps](projects/evalops) | When is an AI release ready? | Interactive concept and evaluation plan |
+| [CareerBridge AI](projects/careerbridge) | What work sample would demonstrate a missing skill? | Concept and proposed experiment |
+| [First Task](projects/firsttask) | Can a new worker learn a transcription task in Odia? | Onboarding concept and usability plan |
 
-These are independent portfolio projects. Simulated results illustrate how I would evaluate a decision. They do not establish customer adoption or commercial impact.
+## Run the portfolio
 
-## Try the portfolio
+Download the repository as a ZIP, extract it and open [index.html](index.html) in a browser. Keep the projects folder beside it for the ClearTrace links. The résumé and keyword-based portfolio assistant work offline. External links require internet access. AutoPulse and FX Atlas have separate setup guides.
 
-Download [index.html](./index.html) and open it in Chrome or Edge. The interactive demos, résumé and project materials are embedded in the file. Only external links require an internet connection.
-
-For a quick walkthrough, start with **EvalOps** and review the evidence behind a release decision. Then try the portfolio assistant with a question such as “What is AutoPulse AI?” or “Which projects involve model evaluation?”
-
-The assistant searches a curated collection of portfolio content using keyword relevance. It runs locally without an API key. Chat feedback stays in the current session.
-
-## How it works
-
-- **Portfolio interface** — HTML, CSS and JavaScript power the case studies, job description comparison and interactive demos.
-- **Search** — Local retrieval ranks relevant passages and can decline questions outside the available material.
-- **Testing** — The development checks cover 20 curated questions, five out-of-scope prompts and one follow-up. These checks measure expected behaviour on known examples. Independent recruiter testing remains a next step.
-
-[View my GitHub profile](https://github.com/krsatyam90)
+[More engineering projects](https://github.com/krsatyam90)

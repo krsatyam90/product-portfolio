@@ -1,0 +1,13 @@
+services:
+  autopulse:
+    build: .
+    ports:
+      - '127.0.0.1:8000:8000'
+    environment:
+      AUTOPULSE_EDITOR_PASSWORD: ${AUTOPULSE_EDITOR_PASSWORD:?Set editor password in .env}
+      AUTOPULSE_VIEWER_PASSWORD: ${AUTOPULSE_VIEWER_PASSWORD:?Set viewer password in .env}
+    volumes:
+      - workspace:/data
+    restart: unless-stopped
+volumes:
+  workspace:
