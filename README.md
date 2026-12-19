@@ -1,15 +1,35 @@
-# Kumar Satyam Tanti — interactive AI & product portfolio (v2)
+# Kumar Satyam Tanti
 
-## Run
-Open `index.html` in Chrome or Edge. Everything including the resume, screenshots, knowledge base and downloadable product artifacts is embedded. No API keys, dependencies or internet needed for the interactive demos. External source/profile links need internet.
+**AI & Technical Product Management Portfolio**
 
-## Publish
-Create a public GitHub repo `product-portfolio`, upload `index.html` and `.nojekyll` at its root, then Settings → Pages → Deploy from a branch → main / root. Verify the public URL on desktop and mobile before placing it in the resume. The package does not deploy anything automatically. Only the two public files are necessary; do not publish private resumes, provider keys or confidential data. Optional: publish the accompanying JS, JSON, and artifacts if you want the code reviewed.
+My background is in machine learning engineering. I’m interested in how teams decide when an AI feature is ready to ship, how people use it when the model gets something wrong, and which outcomes are worth measuring.
 
-## Update
-The latest AI & Technical PM resume (15 Dec 2026) is the primary evidence source. The public PDF removes the phone number and email while keeping LinkedIn, GitHub and Kaggle links. Other resume versions in the library describe different employment histories; review and reconcile dates/titles before making them public. Update `knowledge.json`, the relevant visible sections in `index.html`, and the public PDF. Then run `python rebuild.py`. Update the assistant tests when changing facts. `interactive.js` contains the chat UI, job-description map and EvalOps fixtures. `retrieval.js` contains the lexical search implementation. Do not enter secrets in either file. Chat feedback is session-only; it is not transmitted or aggregated. The assistant is retrieval-based, not an LLM. It cannot answer arbitrary external questions. A production generative version would need a secured server-side gateway, consent/privacy policy, independent eval dataset and cost/abuse controls; never expose a model API key in a static site.
+This interactive portfolio brings together five case studies, a downloadable résumé and a searchable guide to my work.
 
-## Test
-`node tests/retrieval.test.js` — 20 curated in-sample queries (20 top-1 / 20 top-3), 5 abstention checks and 1 follow-up check. Not a held-out recruiter evaluation.
-`python tests/browser_smoke.py` — requires Playwright and Chromium (change executable path to match your machine). Tests the app with `page.set_content`, not a deployed URL. The script writes preview screenshots to its configured output directory.
+## Explore the case studies
 
+| Project | Product question | Format |
+| --- | --- | --- |
+| **EvalOps** | When should a team hold back an AI release, even if its average score improves? | Release decision exercise using synthetic data |
+| **AutoPulse AI** | Which vehicle reliability signals should an operations team investigate first? | Automotive dashboard prototype |
+| **First Task** | How could an Odia-speaking worker learn a first transcription task on a phone? | Mobile onboarding concept |
+| **CareerBridge AI** | How can a career switcher turn a skill gap into a practical next project? | Career development concept |
+| **FX Atlas** | How can a user review market signals and test an idea before risking money? | Research and paper trading prototype |
+
+These are independent portfolio projects. Simulated results illustrate how I would evaluate a decision. They do not establish customer adoption or commercial impact.
+
+## Try the portfolio
+
+Download [index.html](./index.html) and open it in Chrome or Edge. The interactive demos, résumé and project materials are embedded in the file. Only external links require an internet connection.
+
+For a quick walkthrough, start with **EvalOps** and review the evidence behind a release decision. Then try the portfolio assistant with a question such as “What is AutoPulse AI?” or “Which projects involve model evaluation?”
+
+The assistant searches a curated collection of portfolio content using keyword relevance. It runs locally without an API key. Chat feedback stays in the current session.
+
+## How it works
+
+- **Portfolio interface** — HTML, CSS and JavaScript power the case studies, job description comparison and interactive demos.
+- **Search** — Local retrieval ranks relevant passages and can decline questions outside the available material.
+- **Testing** — The development checks cover 20 curated questions, five out-of-scope prompts and one follow-up. These checks measure expected behaviour on known examples. Independent recruiter testing remains a next step.
+
+[View my GitHub profile](https://github.com/krsatyam90)
