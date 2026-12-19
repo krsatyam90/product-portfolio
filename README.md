@@ -13,8 +13,3 @@ The latest AI & Technical PM resume (15 Dec 2026) is the primary evidence source
 `node tests/retrieval.test.js` — 20 curated in-sample queries (20 top-1 / 20 top-3), 5 abstention checks and 1 follow-up check. Not a held-out recruiter evaluation.
 `python tests/browser_smoke.py` — requires Playwright and Chromium (change executable path to match your machine). Tests the app with `page.set_content`, not a deployed URL. The script writes preview screenshots to its configured output directory.
 
-## Evidence boundaries
-Professional achievements are resume-reported and not independently audited. AutoPulse and FX Atlas are AI-assisted local prototypes with synthetic experiments; they are not launched products with customer traction. CareerBridge, EvalOps and First Task are concepts with working browser exercises. No real user studies, market adoption, trading performance or revenue is claimed. EvalOps fixture metrics are simulated, not the original resume's AI outcomes. Verify your contribution and all claims before sending to recruiters.
-
-## Product question
-Can a recruiter find evidence for a role faster and more accurately than from a PDF resume alone? Test with consenting recruiters in a counterbalanced task study. Primary metric: correctly located evidence within two minutes / all assigned lookup tasks. Guardrails: unsupported answers, user confusion, accessibility, privacy and latency. Record no personal data by default. This experiment has not been conducted.
