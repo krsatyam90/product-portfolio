@@ -1,0 +1,15 @@
+Where would better sizing information help most?
+
+One jacket sells thousands of units. A smaller collection has a much higher return rate. The merchandising team can rewrite only a few product pages this week.
+
+I explored this in Return Lens, a small simulation using fictional data.
+
+Boots and belts have the highest raw rates. Jackets and jeans account for 270 fit returns in the next sample. Reach matters when the team can edit only two pages.
+
+Prioritize the pages with the largest addressable volume. Test size guidance and keep the return process equally accessible in both arms.
+
+Randomize eligible shoppers by account. Measure fit returns per delivered item after the full return window. Guard conversion, accessibility and return complaints.
+
+https://github.com/krsatyam90/product-portfolio/tree/main/projects/return-lens
+
+#ProductManagement #ProductAnalytics

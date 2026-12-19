@@ -1,0 +1,15 @@
+Who still needs practice after finishing a lesson?
+
+A learner finishes a module and struggles a week later. A tutor has enough time for three check-ins. What should decide who gets one?
+
+I explored this in Recall Check, a small simulation using fictional data.
+
+The three least complete learners all passed the later test. Three others finished at least 94% of the lesson and still fell short.
+
+Offer an optional practice session to learners with weak recall and keep help open to everyone. Avoid using the ranking to restrict progression.
+
+Randomize the offer of a reminder. Compare independent performance after a week, include nonresponders in follow-up reporting and monitor opt-outs.
+
+https://github.com/krsatyam90/product-portfolio/tree/main/projects/recall-check
+
+#ProductManagement #ProductAnalytics
