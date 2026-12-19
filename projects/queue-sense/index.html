@@ -1,0 +1,78 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name=viewport content="width=device-width, initial-scale=1"><title>Queue Sense</title>
+<style>
+*{box-sizing:border-box}body{max-width:960px;margin:auto;padding:5vw 20px;background:#fff8eb;color:#2d211f;font:17px/1.5 system-ui}h1{font: bold clamp(38px,7vw,66px)/1 Georgia;margin:24px 0 12px;letter-spacing:-.035em}h2{font: bold 26px Georgia}small{color:#8e341e;font-weight:750;letter-spacing:.06em}section,article{background:white;border:1px solid #e8dccc;padding:clamp(14px,3vw,30px);border-radius:16px;margin:18px 0}article{background:#223e35;color:#fff8ea;white-space:pre-wrap;overflow-wrap:anywhere}label{display:block;font-weight:600;margin:10px 0}input,button,textarea,select{max-width:100%;border:1px solid #c3ac98;padding:10px;border-radius:8px;font:inherit}textarea,input[type=text],input[type=range]{width:100%;display:block}button{background:#94331d;color:white;cursor:pointer;border:none;margin:6px 5px 6px 0;font-weight:bold}button:disabled{opacity:.6}a{color:#813112}#bars>div{height:13px;background:#ffba58;border-radius:4px;margin:3px 0 13px}#bars{font-variant-numeric:tabular-nums}footer{font-size:15px}p{max-width:74ch}#note{color:#852516}</style>
+<small>KUMAR SATYAM TANTI &nbsp; / &nbsp; ML / SUPPORT OPERATIONS</small><h1>Queue Sense</h1><p>Which service requests should go straight to a specialist? Raise the confidence threshold and compare errors with the work left for human review.</p><section>
+<label>New ticket<textarea id="ticket" rows=3>My card was charged twice and the refund is missing.</textarea></label>
+<label>Routing threshold <output id="value"></output><input id="cut" type="range" min=34 max=100 value=70></label>
+<button id="run">Classify ticket</button><button id="load">Try public VS Code issues</button><select aria-label="Example issue" id="issues" hidden></select>
+<p id="note" role="status"></p></section>
+<article aria-live="polite"><div id="out"></div><div id="bars"></div></article>
+<footer>A multinomial Naive Bayes classifier learns from 18 fictional tickets with equal class priors and add-one smoothing. Each input term votes once. The score is uncalibrated. Fewer than two known words trigger review. The 12 hand-labelled checks are a small diagnostic set. Public examples never enter training. Before launch, shadow-test on recent tickets and measure incorrect transfers and reviewer time.</footer>
+<script>
+const $=id=>document.getElementById(id)
+function show(text, bars=[]){
+ $('out').textContent=text
+ $('bars').replaceChildren()
+ let max=Math.max(1,...bars.map(x=>x[1]))
+ for(let [name,n] of bars){
+  let b=document.createElement('div')
+  b.style.width=100*n/max+'%'
+  $('bars').append(document.createElement('br'),name+'   '+n,b)
+ }
+}
+async function remote(url,process){
+ $('note').textContent='Requesting public data…'
+ $('load').disabled=true
+ try{
+  let res
+  const options=()=>({signal:AbortSignal.timeout(12000),credentials:'omit'})
+  if(location.hostname==='127.0.0.1'||location.hostname==='localhost'){
+   res=await fetch('/public-feed'+new URL(url).search,options())
+   if(res.status===404||!res.headers.get('content-type')?.includes('application/json'))res=null
+  }
+  if(!res)res=await fetch(url,options())
+  if(!res.ok)throw new Error('HTTP '+res.status)
+  const msg=process(await res.json())
+  $('note').textContent=msg+' · Retrieved '+new Date().toLocaleString()
+ }catch(e){$('note').textContent='Refresh failed. No new data loaded. Try python serve.py in this folder. '+e.message}
+ finally{$('load').disabled=false}
+}
+
+const examples={
+ Billing:['card charged twice','missing refund for invoice','duplicate charge on my card','payment failed at checkout','billing invoice incorrect','refund pending for payment'],
+ Access:['password reset link expired','login code not received','cannot sign in to account','locked account again','verification code failed','login password not working'],
+ Reliability:['screen freezes on startup','application crash after update','slow loading dashboard','blank screen on launch','app not responding','error loading report']
+}
+const test=[['invoice missing','Billing'],['charged for duplicate payment','Billing'],['refund after account closed','Billing'],['sign in error','Access'],['reset password for account','Access'],['verification link expired','Access'],['app crash after login','Reliability'],['loading screen freezes','Reliability'],['dashboard not responding','Reliability'],['card screen blank','Reliability'],['payment failed after login','Billing'],['login failed on account','Access']]
+const tokens=s=>s.toLowerCase().match(/[a-z]+/g)||[]
+const vocab=new Set(tokens(Object.values(examples).flat().join(' ')))
+const models=Object.entries(examples).map(([label,rows])=>{
+ const words=tokens(rows.join(' ')),count=new Map()
+ for(const w of words)count.set(w,(count.get(w)||0)+1)
+ return {label,count,total:words.length}
+})
+function predict(s){
+ const words=[...new Set(tokens(s).filter(w=>vocab.has(w)))]
+ const scores=models.map(m=>words.reduce((v,w)=>v+Math.log(((m.count.get(w)||0)+1)/(m.total+vocab.size)),0))
+ const weights=scores.map(n=>Math.exp(n-Math.max(...scores))),best=Math.max(...weights)
+ const score=best/weights.reduce((a,b)=>a+b)
+ return {label:models[weights.indexOf(best)].label,score,words,accept:words.length>=2&&score*100>=Number($('cut').value)}
+}
+function run(){
+ $('value').textContent=$('cut').value+'%'
+ const p=predict($('ticket').value)
+ let wrong=0,held=0
+ for(const [s,label] of test){const t=predict(s);if(!t.accept)held++;else if(t.label!==label)wrong++}
+ show((p.accept?p.label:'Human review')+'\n'+(p.words.length?'Top class '+p.label+' · '+(p.score*100).toFixed(1)+'% model score\nKnown terms · '+p.words.join(', '):'No familiar terms')+
+ '\n\n12 labelled test tickets · '+(12-held)+' auto-routed · '+wrong+' misrouted\nAlways choosing one class would get 4 correct.',[['Correct route',12-held-wrong],['Wrong route',wrong],['Manual review',held]])
+}
+$('cut').oninput=$('ticket').oninput=$('run').onclick=run
+$('load').onclick=()=>remote('https://api.github.com/repos/microsoft/vscode/issues?state=open&per_page=8',data=>{
+ const titles=data.filter(x=>!x.pull_request).map(x=>x.title).filter(Boolean)
+ if(!titles.length)throw Error('No issue titles available')
+ const list=$('issues');list.replaceChildren(...titles.map(t=>new Option(t,t)));list.hidden=false
+ list.onchange=()=>{$('ticket').value=list.value;run()};list.onchange()
+ return 'GitHub · microsoft/vscode · public titles only. These can fall outside the training domain.'
+})
+run()
+</script></html>

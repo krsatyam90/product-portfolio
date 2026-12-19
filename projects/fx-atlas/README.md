@@ -1,5 +1,10 @@
 # FX Atlas Ultimate 3.1
 
+## Public data without keys
+
+Open **Daily FX benchmark** in the header to compare rolling ridge regression with the last published USD/INR fix. The page also loads [Federal Reserve policy releases](https://www.federalreserve.gov/feeds/feeds.htm). The reference view requires no API key. Daily observations and central bank news stay separate from hourly strategy inputs and paper orders. Full connected mode still requires provider credentials. Start the local server as described below and open [the public data view](http://127.0.0.1:8000/public-view). Refresh manually and verify dates.
+
+
 A single-user, localhost-only quantitative forex research and paper-trading terminal, extending FX Atlas Pro v2. No brokerage/order routing, no leverage, no investment advice, no profit guarantees. Synthetic data is visibly labeled. Connected mode never silently substitutes synthetic data. See `docs/PHASE_STATUS.md` for exact scope and limitations.
 
 ## Start on Windows (PowerShell)

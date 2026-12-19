@@ -20,8 +20,6 @@ Ask candidates to compare a course list with one suggested project. Have a blind
 
 Count completed and independently accepted work samples per eligible participant. Check for time burden and unfair recommendations.
 
-## Walkthrough
+## Try it
 
-Download the [portfolio HTML](../../index.html), open it locally and select **CareerBridge AI**. Compare a skill with the evidence behind it before treating it as a gap.
-
-This is a proposed experiment. No user outcomes are claimed.
+Download [index.html](index.html) and open it locally. Edit the role description and work sample. The planner compares supported terms and suggests an evidence task. It cannot verify qualifications.

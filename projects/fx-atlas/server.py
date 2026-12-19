@@ -110,3 +110,56 @@ def ultimate_js(): return FileResponse(ROOT/'web/ultimate.js',media_type='applic
 from fx.validation import report as validation_report
 @app.get('/api/ultimate/validation')
 def validation(mode:Literal['demo','connected']='demo'): return validation_report(agent,mode)
+
+
+# Public reference data is isolated from paper execution and internal records.
+from fastapi import Request as IncomingRequest
+import json
+from urllib.parse import parse_qs, urlencode, urlsplit
+from urllib.request import Request, urlopen
+
+
+def public_data(query):
+    params = parse_qs(query)
+    from datetime import datetime,timezone,timedelta
+    start=(datetime.now(timezone.utc).date()-timedelta(days=200)).isoformat()
+    url = 'https://api.frankfurter.dev/v1/'+start+'..?base=USD&symbols=INR'
+    req = Request(url, headers={'User-Agent': 'ProductPortfolio/1.0', 'Accept':'application/json'})
+    with urlopen(req,timeout=9) as response:
+        data = json.loads(response.read(2_000_000))
+    return data
+
+
+@app.get('/public-view')
+def public_view():
+    return FileResponse(ROOT/'web/public.html')
+
+
+@app.get('/public-feed')
+def public_feed(request: IncomingRequest):
+    try:
+        return public_data(request.url.query)
+    except Exception:
+        raise HTTPException(status_code=502, detail='Public provider unavailable') from None
+
+@app.get('/public-news')
+def central_bank_releases():
+    """Official announcements only. Never enter the paper trading policy."""
+    from xml.etree import ElementTree
+    from email.utils import parsedate_to_datetime
+    try:
+        req = Request('https://www.federalreserve.gov/feeds/press_monetary.xml',
+                      headers={'User-Agent':'ProductPortfolio/1.0'})
+        with urlopen(req, timeout=12) as response:
+            root = ElementTree.fromstring(response.read(1_000_000))
+        items = []
+        for row in root.findall('./channel/item'):
+            link = row.findtext('link','').strip()
+            if link.startswith('https://www.federalreserve.gov/') and row.findtext('title'):
+                items.append(dict(title=row.findtext('title'),url=link,
+                                  published=parsedate_to_datetime(row.findtext('pubDate')).isoformat()))
+        if not items:
+            raise ValueError()
+        return items[:8]
+    except Exception:
+        raise HTTPException(status_code=502,detail='Federal Reserve feed unavailable') from None

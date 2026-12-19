@@ -1,0 +1,73 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name=viewport content="width=device-width, initial-scale=1"><title>Forecast Bench</title>
+<style>
+*{box-sizing:border-box}body{max-width:960px;margin:auto;padding:5vw 20px;background:#fff8eb;color:#2d211f;font:17px/1.5 system-ui}h1{font: bold clamp(38px,7vw,66px)/1 Georgia;margin:24px 0 12px;letter-spacing:-.035em}h2{font: bold 26px Georgia}small{color:#8e341e;font-weight:750;letter-spacing:.06em}section,article{background:white;border:1px solid #e8dccc;padding:clamp(14px,3vw,30px);border-radius:16px;margin:18px 0}article{background:#223e35;color:#fff8ea;white-space:pre-wrap;overflow-wrap:anywhere}label{display:block;font-weight:600;margin:10px 0}input,button,textarea,select{max-width:100%;border:1px solid #c3ac98;padding:10px;border-radius:8px;font:inherit}textarea,input[type=text],input[type=range]{width:100%;display:block}button{background:#94331d;color:white;cursor:pointer;border:none;margin:6px 5px 6px 0;font-weight:bold}button:disabled{opacity:.6}a{color:#813112}#bars>div{height:13px;background:#ffba58;border-radius:4px;margin:3px 0 13px}#bars{font-variant-numeric:tabular-nums}footer{font-size:15px}p{max-width:74ch}#note{color:#852516}</style>
+<small>KUMAR SATYAM TANTI &nbsp; / &nbsp; ML / FINTECH OPERATIONS</small><h1>Forecast Bench</h1><p>Would a more complex model improve the reference rate shown in a cross-border invoice preview? Compare a rolling ridge regression against carrying the last published rate forward.</p><section>
+<label>Training window in observations <output id="value"></output><input type=range min=20 max=80 id=window value=45></label>
+<label>Invoice size in USD <input id=amount type=number min=1 max=1000000 value=500></label>
+<button id=load>Refresh USD / INR history</button><button id=reset>Use saved history</button>
+<p id="note" role="status"></p></section>
+<article aria-live="polite"><div id="out"></div><div id="bars"></div></article>
+<footer>Source: https://frankfurter.dev/ · Daily reference rates, unsuitable for order execution. The target is the next published change. Each training window uses only earlier observations and a fixed slope penalty of 1. The last 30 predictions form a walk-forward comparison. Changing the window after looking at results makes this exploratory. Check a fresh time period, missing fixes and tail errors before using the model.</footer>
+<script>
+const $=id=>document.getElementById(id)
+function show(text, bars=[]){
+ $('out').textContent=text
+ $('bars').replaceChildren()
+ let max=Math.max(1,...bars.map(x=>x[1]))
+ for(let [name,n] of bars){
+  let b=document.createElement('div')
+  b.style.width=100*n/max+'%'
+  $('bars').append(document.createElement('br'),name+'   '+n,b)
+ }
+}
+async function remote(url,process){
+ $('note').textContent='Requesting public data…'
+ $('load').disabled=true
+ try{
+  let res
+  const options=()=>({signal:AbortSignal.timeout(12000),credentials:'omit'})
+  if(location.hostname==='127.0.0.1'||location.hostname==='localhost'){
+   res=await fetch('/public-feed'+new URL(url).search,options())
+   if(res.status===404||!res.headers.get('content-type')?.includes('application/json'))res=null
+  }
+  if(!res)res=await fetch(url,options())
+  if(!res.ok)throw new Error('HTTP '+res.status)
+  const msg=process(await res.json())
+  $('note').textContent=msg+' · Retrieved '+new Date().toLocaleString()
+ }catch(e){$('note').textContent='Refresh failed. No new data loaded. Try python serve.py in this folder. '+e.message}
+ finally{$('load').disabled=false}
+}
+const saved=[["2026-06-01", 94.99], ["2026-06-02", 95.27], ["2026-06-03", 95.71], ["2026-06-04", 95.78], ["2026-06-05", 94.95], ["2026-06-08", 95.71], ["2026-06-09", 95.35], ["2026-06-10", 95.27], ["2026-06-11", 95.76], ["2026-06-12", 95.12], ["2026-06-15", 94.72], ["2026-06-16", 94.56], ["2026-06-17", 94.53], ["2026-06-18", 94.34], ["2026-06-19", 94.33], ["2026-06-22", 94.68], ["2026-06-23", 94.74], ["2026-06-24", 94.67], ["2026-06-25", 94.39], ["2026-06-26", 94.4], ["2026-06-29", 94.55], ["2026-06-30", 94.66], ["2026-07-01", 95.25], ["2026-07-02", 95.39], ["2026-07-03", 95.21], ["2026-07-06", 95.4], ["2026-07-07", 94.97], ["2026-07-08", 95.56], ["2026-07-09", 95.39], ["2026-07-10", 95.34], ["2026-07-13", 95.62], ["2026-07-14", 96.2], ["2026-07-15", 96.26], ["2026-07-16", 96.35], ["2026-07-17", 96.28], ["2026-07-20", 96.45], ["2026-07-21", 96.23], ["2026-07-22", 96.57], ["2026-07-23", 96.59], ["2026-07-24", 96.56], ["2026-07-27", 95.92], ["2026-07-28", 95.86], ["2026-07-29", 95.65], ["2026-07-30", 95.69], ["2026-07-31", 95.39], ["2026-08-03", 95.34], ["2026-08-04", 95.38], ["2026-08-05", 95.12], ["2026-08-06", 95.23], ["2026-08-07", 95.21], ["2026-08-10", 95.3], ["2026-08-11", 95.44], ["2026-08-12", 95.34], ["2026-08-13", 95.44], ["2026-08-14", 95.43], ["2026-08-17", 95.61], ["2026-08-18", 95.69], ["2026-08-19", 95.76], ["2026-08-20", 95.71], ["2026-08-21", 95.7], ["2026-08-24", 95.76], ["2026-08-25", 95.42], ["2026-08-26", 95.42], ["2026-08-27", 95.54], ["2026-08-28", 95.39], ["2026-08-31", 95.17], ["2026-09-01", 94.95], ["2026-09-02", 94.97], ["2026-09-03", 94.49], ["2026-09-04", 94.49], ["2026-09-07", 94.49], ["2026-09-08", 94.83], ["2026-09-09", 95.11], ["2026-09-10", 95.44], ["2026-09-11", 95.56], ["2026-09-14", 95.56], ["2026-09-15", 95.96], ["2026-09-16", 95.96], ["2026-09-17", 95.94], ["2026-09-18", 95.88], ["2026-09-21", 95.82], ["2026-09-22", 95.59], ["2026-09-23", 95.74], ["2026-09-24", 95.96], ["2026-09-25", 95.82], ["2026-09-28", 95.98], ["2026-09-29", 95.98], ["2026-09-30", 95.83], ["2026-10-01", 96.33], ["2026-10-02", 96.32], ["2026-10-05", 96.3], ["2026-10-06", 96.42], ["2026-10-07", 96.73], ["2026-10-08", 96.78], ["2026-10-09", 96.73], ["2026-10-12", 95.78], ["2026-10-13", 95.28], ["2026-10-14", 95.16], ["2026-10-15", 95.06], ["2026-10-16", 94.96], ["2026-10-19", 94.93], ["2026-10-20", 94.93], ["2026-10-21", 94.47], ["2026-10-22", 94.82], ["2026-10-23", 94.94], ["2026-10-26", 95.18], ["2026-10-27", 95.12], ["2026-10-28", 95.22], ["2026-10-29", 95.27], ["2026-10-30", 94.95], ["2026-11-02", 94.91], ["2026-11-03", 94.75], ["2026-11-04", 94.64], ["2026-11-05", 94.48], ["2026-11-06", 93.92], ["2026-11-09", 93.93], ["2026-11-10", 93.93], ["2026-11-11", 93.69], ["2026-11-12", 94.04], ["2026-11-13", 94.25], ["2026-11-16", 93.93], ["2026-11-17", 93.48], ["2026-11-18", 93.44], ["2026-11-19", 93.3], ["2026-11-20", 92.68], ["2026-11-23", 92.92], ["2026-11-24", 92.92], ["2026-11-25", 92.24], ["2026-11-26", 92.45], ["2026-11-27", 93.0], ["2026-11-30", 92.31], ["2026-12-01", 92.5], ["2026-12-02", 92.99], ["2026-12-03", 92.97], ["2026-12-04", 92.98], ["2026-12-07", 92.73], ["2026-12-08", 92.54], ["2026-12-09", 92.5], ["2026-12-10", 92.78], ["2026-12-11", 92.42], ["2026-12-14", 92.19], ["2026-12-15", 92.0], ["2026-12-16", 92.1], ["2026-12-17", 92.3], ["2026-12-18", 92.31]];
+let series=saved,kind='Saved Frankfurter response'
+function run(){
+ const w=+$('window').value,amount=+$('amount').value
+ $('value').textContent=w
+ if(amount<1||amount>1000000)return show('Enter an invoice from 1 to 1,000,000 USD.')
+ const a=series.map(x=>x[1]),change=i=>a[i]-a[i-1]
+ let model=0,base=0,n=0,wins=0
+ for(let t=a.length-30;t<a.length;t++){
+  // At t, only changes through t-1 are visible. Fit y=b0+b1*x.
+  let sx=0,sy=0,sxx=0,sxy=0
+  for(let i=t-w;i<t;i++){
+   const x=change(i-1),y=change(i)
+   sx+=x;sy+=y;sxx+=x*x;sxy+=x*y
+  }
+  const slope=(sxy-sx*sy/w)/(sxx-sx*sx/w+1)
+  const estimate=sy/w+slope*(change(t-1)-sx/w)
+  const err=Math.abs(change(t)-estimate),naive=Math.abs(change(t))
+  model+=err;base+=naive;wins+=Number(err<naive);n++
+ }
+ const fmt=x=>+(x*amount/n).toFixed(2)
+ show(kind+' · '+series[0][0]+' to '+series.at(-1)[0]+'\nLast reference · ₹'+a.at(-1)+' per USD'+
+ '\n\n'+(model<base?'Ridge has lower average error in this window. Repeat on a fresh period before rollout.':'Keep the last-rate baseline for this window.')+
+ '\nRidge wins '+wins+' of '+n+' observations. Mean absolute invoice error in INR', [['Last rate',fmt(base)],['Rolling ridge',fmt(model)]])
+}
+$('window').oninput=$('amount').oninput=run
+$('reset').onclick=()=>{series=saved;kind='Saved Frankfurter response';$('note').textContent='';run()}
+$('load').onclick=()=>remote('https://api.frankfurter.dev/v1/'+new Date(Date.now()-200*86400000).toISOString().slice(0,10)+'..?base=USD&symbols=INR',data=>{
+ const rows=Object.entries(data.rates).sort(([a],[b])=>a.localeCompare(b)).map(([d,x])=>[d,x.INR])
+ if(data.base!=='USD'||rows.length<112||rows.some(([d,n])=>!/^\d{4}-\d\d-\d\d$/.test(d)||!Number.isFinite(n)||n<=0))throw Error('Invalid reference history')
+ series=rows;kind='Frankfurter API';run();return 'Reference data received'
+})
+run()
+</script></html>

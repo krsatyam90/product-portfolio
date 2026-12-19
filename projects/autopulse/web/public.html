@@ -1,0 +1,49 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name=viewport content="width=device-width, initial-scale=1"><title>Recall explorer</title>
+<style>
+*{box-sizing:border-box}body{max-width:960px;margin:auto;padding:5vw 20px;background:#fff8eb;color:#2d211f;font:17px/1.5 system-ui}h1{font: bold clamp(38px,7vw,66px)/1 Georgia;margin:24px 0 12px;letter-spacing:-.035em}h2{font: bold 26px Georgia}small{color:#8e341e;font-weight:750;letter-spacing:.06em}section,article{background:white;border:1px solid #e8dccc;padding:clamp(14px,3vw,30px);border-radius:16px;margin:18px 0}article{background:#223e35;color:#fff8ea;white-space:pre-wrap;overflow-wrap:anywhere}label{display:block;font-weight:600;margin:10px 0}input,button,textarea,select{max-width:100%;border:1px solid #c3ac98;padding:10px;border-radius:8px;font:inherit}textarea,input[type=text],input[type=range]{width:100%;display:block}button{background:#94331d;color:white;cursor:pointer;border:none;margin:6px 5px 6px 0;font-weight:bold}button:disabled{opacity:.6}a{color:#813112}#bars>div{height:13px;background:#ffba58;border-radius:4px;margin:3px 0 13px}#bars{font-variant-numeric:tabular-nums}footer{font-size:15px}p{max-width:74ch}#note{color:#852516}</style>
+<small>KUMAR SATYAM TANTI &nbsp; / &nbsp; AUTOPULSE / PUBLIC DATA</small><h1>Recall explorer</h1><p>Look up US recall campaigns by model year. Review the evidence separately from the synthetic fleet simulation.</p><section>
+<label>Make <input id=make value=Honda></label><label>Model <input id=model value=Civic></label><label>Model year <input type=number id=year value=2020></label>
+<button id=load>Check NHTSA</button><p id="note" role="status"></p></section>
+<article aria-live="polite"><div id="out"></div><div id="bars"></div></article>
+<footer>Model-level information only. Confirm applicability with the manufacturer using the specific vehicle identification number. An empty result does not establish safety.</footer>
+<script>
+const $=id=>document.getElementById(id)
+function show(text, bars=[]){
+ $('out').textContent=text
+ $('bars').replaceChildren()
+ let max=Math.max(1,...bars.map(x=>x[1]))
+ for(let [name,n] of bars){
+  let b=document.createElement('div')
+  b.style.width=100*n/max+'%'
+  $('bars').append(document.createElement('br'),name+'   '+n,b)
+ }
+}
+async function remote(url,process){
+ $('note').textContent='Requesting public data…'
+ $('load').disabled=true
+ try{
+  let res
+  const options=()=>({signal:AbortSignal.timeout(12000),credentials:'omit'})
+  if(location.hostname==='127.0.0.1'||location.hostname==='localhost'){
+   res=await fetch('/public-feed'+new URL(url).search,options())
+   if(res.status===404||!res.headers.get('content-type')?.includes('application/json'))res=null
+  }
+  if(!res)res=await fetch(url,options())
+  if(!res.ok)throw new Error('HTTP '+res.status)
+  const msg=process(await res.json())
+  $('note').textContent=msg+' · Retrieved '+new Date().toLocaleString()
+ }catch(e){$('note').textContent='Refresh failed. No new data loaded. Check the public data service. '+e.message}
+ finally{$('load').disabled=false}
+}
+
+show('Choose a vehicle and check the public recall register.')
+$('load').onclick=()=>{
+ show('No recall results loaded yet.')
+ const params=new URLSearchParams({make:$('make').value.trim(),model:$('model').value.trim(),modelYear:$('year').value})
+ remote('https://api.nhtsa.gov/recalls/recallsByVehicle?'+params,d=>{
+ if(!Array.isArray(d.results))throw Error('No valid response')
+ show(d.results.length+' campaigns · '+params.toString().replaceAll('&',' / ')+'\n\n'+d.results.map(r=>[r.NHTSACampaignNumber,r.Component,r.Summary,r.Remedy].filter(Boolean).join('\n')).join('\n\n'))
+ return 'US NHTSA'
+ })
+}
+</script></html>

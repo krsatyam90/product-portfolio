@@ -1,4 +1,9 @@
 # AutoPulse AI v6.0
+
+## Public data without keys
+
+Open **US recall search** in the sidebar to look up NHTSA campaigns by vehicle. The query sends only make, model and year. These records stay separate from the simulated fleet. Start the local server as described below and open [the public data view](http://127.0.0.1:8000/public-view). Refresh manually and verify dates.
+
 Automotive product intelligence and operations — independent portfolio prototype.
 
 ## Run on Windows (Python 3.11 recommended)

@@ -200,3 +200,35 @@ async def security_headers(request,call_next):
 def legacy(): return FileResponse(ROOT/'web/legacy.html')
 
 app.mount('/assets', StaticFiles(directory=ROOT/'web/assets'), name='assets')
+
+
+# Public reference data is isolated from paper execution and internal records.
+from fastapi import Request as IncomingRequest
+import json
+from urllib.parse import parse_qs, urlencode, urlsplit
+from urllib.request import Request, urlopen
+
+
+def public_data(query):
+    params = parse_qs(query)
+    vehicle={k:params[k][0].strip() for k in ('make','model','modelYear')}
+    if any(not v or len(v)>60 for v in vehicle.values()) or not vehicle['modelYear'].isdigit():
+        raise ValueError('Invalid vehicle')
+    url='https://api.nhtsa.gov/recalls/recallsByVehicle?'+urlencode(vehicle)
+    req = Request(url, headers={'User-Agent': 'ProductPortfolio/1.0', 'Accept':'application/json'})
+    with urlopen(req,timeout=9) as response:
+        data = json.loads(response.read(2_000_000))
+    return data
+
+
+@app.get('/public-view')
+def public_view():
+    return FileResponse(ROOT/'web/public.html')
+
+
+@app.get('/public-feed')
+def public_feed(request: IncomingRequest):
+    try:
+        return public_data(request.url.query)
+    except Exception:
+        raise HTTPException(status_code=502, detail='Public provider unavailable') from None

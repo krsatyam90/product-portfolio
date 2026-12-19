@@ -3,6 +3,17 @@
 
 I build prototypes to explore decisions in payments, automotive software and AI products. Each study identifies what evidence would change my recommendation.
 
+## Model decisions
+
+| Experiment | What changes the recommendation? | Refresh |
+| --- | --- | --- |
+| [Queue Sense](projects/queue-sense) | Raising the routing threshold can reduce wrong transfers while increasing manual work. Inspect the 12 labelled examples. | Public GitHub issue titles |
+| [Forecast Bench](projects/forecast-bench) | The simple baseline wins on the saved 30-observation evaluation. Change the training window to test stability. | Frankfurter daily USD/INR history |
+
+**Start here** · [Download ZIP](https://github.com/krsatyam90/product-portfolio/archive/refs/heads/main.zip), extract it and open index.html. The two models run in the browser. For public data, run `python serve.py` in the relevant experiment folder and open the printed address. Each data view refreshes on request.
+
+[Run and test guide](RUNBOOK.md) · [Vehicle recall lookup](projects/recalls) · [Odia practice](projects/firsttask) · [Evidence planner](projects/careerbridge)
+
 ## Featured project — ClearTrace
 
 What should a payment app show when a bank confirms a debit but the card issuer has yet to confirm the credit?
@@ -21,8 +32,8 @@ With capacity for 50 reviews, the model identified 34 repeat attempts versus 19 
 | [AutoPulse AI](projects/autopulse) | Which infotainment issues should block a release? | Local prototype, synthetic telemetry, API tests |
 | [FX Atlas](projects/fx-atlas) | When should a research tool withhold a signal? | Paper simulation, data checks, no broker execution |
 | [EvalOps](projects/evalops) | When is an AI release ready? | Interactive concept and evaluation plan |
-| [CareerBridge AI](projects/careerbridge) | What work sample would demonstrate a missing skill? | Concept and proposed experiment |
-| [First Task](projects/firsttask) | Can a new worker learn a transcription task in Odia? | Onboarding concept and usability plan |
+| [CareerBridge AI](projects/careerbridge) | What work sample would demonstrate a missing skill? | Interactive evidence planner and proposed experiment |
+| [First Task](projects/firsttask) | Can a new worker learn a transcription task in Odia? | Odia practice and usability plan |
 
 ## Decision labs
 

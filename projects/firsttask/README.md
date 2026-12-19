@@ -20,8 +20,6 @@ Test with consenting speakers on low-end devices. Include a quiet replay option,
 
 Measure the share of enrolled workers who complete a new task independently to quality standard. Track retries, assistance and time spent.
 
-## Walkthrough
+## Try it
 
-Download the [portfolio HTML](../../index.html), open it locally and select **First Task**. Walk through the practice flow and consider what happens when the audio fails.
-
-This is a proposed experiment. No user outcomes are claimed.
+Download [index.html](index.html) and open it locally. Practice three Odia phrases. Select Listen if the device has an Odia voice. Otherwise use the visible phrase and check your typing. Text practice is a separate exercise from listening.
