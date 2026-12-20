@@ -3,6 +3,12 @@
 
 I build prototypes to explore decisions in payments, automotive software and AI products. Each study identifies what evidence would change my recommendation.
 
+## New case study · [Fifteen or fifty?](projects/fifteen-or-fifty/)
+
+A shopkeeper asks for 15 cartons of milk. Her voice assistant hears 50. [Choose when to interrupt her](projects/fifteen-or-fifty/), then test your decision against 12 fictional orders.
+
+[![Voice ordering case study with an illustrated ₹16,800 quantity error](projects/fifteen-or-fifty/counter.svg)](projects/fifteen-or-fifty/)
+
 ## Model decisions
 
 | Experiment | What changes the recommendation? | Refresh |
