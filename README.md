@@ -5,7 +5,7 @@ I build prototypes to explore decisions in payments, automotive software and AI 
 
 ## New case study · [Before the Fork](projects/before-the-fork/)
 
-Which exit should a metro rider take when the signal drops? [Read the independent Google Maps proposal](projects/before-the-fork/) and try the offline prototype. Includes a pilot design, sample-size calculation and 32 simulated decision checks.
+You can see the building where you have your interview. There’s just one problem. You came out on the wrong side of the road. [Here’s the small Google Maps prototype I built to explore that moment.](projects/before-the-fork/)
 
 [![Before the Fork — a saved exit instruction on a fictional Bengaluru metro trip](projects/before-the-fork/fork.svg)](projects/before-the-fork/)
 
