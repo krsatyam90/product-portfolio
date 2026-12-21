@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 410" width="1040" height="410" font-family="Arial,sans-serif">
+<title>Before the Fork. A saved station exit expires after ten minutes in this prototype.</title>
+<rect width="1040" height="410" rx="20" fill="#213c33"/>
+<g fill="#fff5df" transform="translate(45 52)">
+<text font-size="18" letter-spacing="3" fill="#e1ef89">BENGALURU  /  08:41 AM</text>
+<text y="93" font-family="Georgia,serif" font-size="68">No signal.</text>
+<text y="166" font-family="Georgia,serif" font-size="68">Two exits.</text>
+<text y="238" font-size="24">How long should a saved</text><text y="272" font-size="24">direction stay on screen?</text>
+<path d="M486 350V225Q486 205 466 185L403 122" stroke="#84968a" fill="none" stroke-width="16"/>
+<path d="M486 350V225Q486 205 506 185L569 122" stroke="#e1ef89" fill="none" stroke-width="16"/>
+<circle cx="486" cy="308" r="16" fill="#ff8c62" stroke="#213c33" stroke-width="5"/>
+<text x="387" y="97" font-size="33">A</text><text x="558" y="97" font-size="33" fill="#e1ef89">B</text>
+</g>
+<g transform="translate(677 34)" fill="#213c33">
+<rect width="327" height="161" rx="16" fill="#e1ef89"/><rect y="179" width="327" height="161" rx="16" fill="#ffab86"/>
+<g font-size="17" letter-spacing="2"><text x="22" y="36">SAVED 3 MIN AGO</text><text x="22" y="215">SAVED 11 MIN AGO</text></g>
+<g font-size="42" font-weight="bold"><text x="22" y="92">Exit B</text><text x="22" y="271">Check signs</text></g>
+<g font-size="20"><text x="22" y="133">Library side · right</text><text x="22" y="312">Ask for the library side.</text></g></g></svg>

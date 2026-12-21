@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Before the Fork · Metro exit prototype</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5efde;color:#272320;font:17px/1.46 system-ui}main{max-width:980px;margin:auto;padding:5vw 20px}header,footer{font: bold 12px/1.6 monospace;letter-spacing:1px}h1{font:normal clamp(46px,7vw,80px)/1 Georgia;margin:24px 0}section{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin:32px 0}article{background:white;border-radius:26px;padding:24px;box-shadow:0 10px 0 #e3d9bd}h2{margin:8px 0;font-size:26px}label{display:block;padding:14px 0;border-bottom:1px solid #cabfa9}input{accent-color:#853526;width:19px;height:19px;vertical-align:middle}input[type=range]{width:100%}button{background:#2c2726;color:white;font:inherit;padding:13px 18px;border:none;border-radius:12px;cursor:pointer;margin-top:12px}button:disabled{opacity:.5;cursor:default}#tag{font:bold 13px monospace;color:#853526}#screen{background:#223c33;color:#fffbe6;border-radius:17px;padding:20px;margin-top:16px}#gate{font:bold 46px Georgia;color:#e1ef89}small{display:block;margin:12px 0}#why{color:#623925}p{margin:10px 0}svg{width:100%}@media(max-width:680px){section{grid-template-columns:1fr;gap:16px}article{padding:17px}label{padding:8px 0}}
+</style>
+<main><header>KUMAR SATYAM TANTI &nbsp; / &nbsp; INDEPENDENT GOOGLE MAPS CONCEPT</header>
+<h1>Before the Fork</h1>
+<p>Your train is pulling into Market Square. The library is across a divided road. Which exit should you take?</p>
+<section><div><h2>Change the trip</h2>
+<label><input id="offline" type="checkbox" checked> No signal in the station</label>
+<label><input id="access" type="checkbox"> I need a step-free route</label>
+<label><input id="closed" type="checkbox"> Closure reported before signal loss</label>
+<label><input id="missing" type="checkbox"> No verified exit data</label>
+<label>Minutes since last sync · <b id="ageLabel">3</b><input id="age" aria-label="Minutes since last sync" type="range" min="0" max="30" value="3"></label>
+<button id="sync">Refresh station data</button> <button id="reset">Reset</button>
+<small>Try 11 minutes. Then reconnect and refresh. All station data and network events are simulated.</small></div>
+<article><div id="tag"></div><h2>Market Square → Library</h2>
+<div id="screen" aria-live="polite"><div id="gate"></div><p id="cue"></p>
+<svg viewBox="0 0 300 125" role="img" aria-label="Illustrative station fork"><path d="M150 118V80L60 25M150 80L240 25" fill="none" stroke="#82968d" stroke-width="8"/><path id="trail" fill="none" stroke="#e1ef89" stroke-width="8"/><g fill="white" font-size="16" text-anchor="middle"><text x="55" y="17">A</text><text x="245" y="17">B</text></g><circle cx="150" cy="115" r="8" fill="#ff885e"/></svg>
+<small id="stamp"></small></div><p id="why"></p>
+<small>Always follow station signs and staff instructions. This fictional layout is for testing only.</small></article></section>
+<footer>PRODUCT TEST 01 &nbsp; / &nbsp; NO LOCATION, NETWORK OR ACCOUNT REQUIRED</footer></main>
+<script>
+const el=id=>document.getElementById(id),checked=id=>el(id).checked;
+function render(){
+ const age=+el('age').value,offline=checked('offline');
+ el('tag').textContent=offline?'OFFLINE · SAVED TRIP':'CONNECTED · SAVED TRIP';
+ el('ageLabel').textContent=age;
+ el('sync').disabled=offline;
+ let gate='Exit B',cue='Look for the library sign on the right.',why='The saved plan places Exit B on the library side of the road.';
+ if(checked('missing')){gate='Check signs';cue='Ask staff for the library side.';why='No verified exit mapping is available.'}
+ else if(checked('closed')){gate='Ask staff';cue='A closure was reported. Check before leaving.';why='A known disruption overrides the saved route.'}
+ else if(checked('access')){gate='Ask staff';cue='Please ask for a step-free route to the library.';why='Lift status is unavailable. A saved map cannot confirm lift service.'}
+ else if(age>10){gate='Check signs';cue='Ask for the library side before choosing an exit.';why='This plan passed the proposed 10-minute freshness limit.'}
+ if(checked('missing')&&checked('closed'))cue+=' A closure was reported.';
+ if(checked('access')&&!why.includes('Lift'))cue+=' Confirm step-free access with staff.';
+ el('gate').textContent=gate;el('cue').textContent=cue;el('why').textContent=why;
+ el('trail').setAttribute('d',gate==='Exit B'?'M150 118V80L240 25':'');
+ el('stamp').textContent='Saved '+age+' min ago · Conditions may have changed';
+}
+document.oninput=render;el('sync').onclick=()=>{el('age').value=0;render()};
+el('reset').onclick=()=>{document.querySelectorAll('input[type=checkbox]').forEach(x=>x.checked=x.id==='offline');el('age').value=3;render()};render();
+</script></html>

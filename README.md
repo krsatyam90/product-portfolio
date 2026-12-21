@@ -3,7 +3,13 @@
 
 I build prototypes to explore decisions in payments, automotive software and AI products. Each study identifies what evidence would change my recommendation.
 
-## New case study · [Fifteen or fifty?](projects/fifteen-or-fifty/)
+## New case study · [Before the Fork](projects/before-the-fork/)
+
+Which exit should a metro rider take when the signal drops? [Read the independent Google Maps proposal](projects/before-the-fork/) and try the offline prototype. Includes a pilot design, sample-size calculation and 32 simulated decision checks.
+
+[![Before the Fork — a saved exit instruction on a fictional Bengaluru metro trip](projects/before-the-fork/fork.svg)](projects/before-the-fork/)
+
+## Voice ordering · [Fifteen or fifty?](projects/fifteen-or-fifty/)
 
 A shopkeeper asks for 15 cartons of milk. Her voice assistant hears 50. [Choose when to interrupt her](projects/fifteen-or-fifty/), then test your decision against 12 fictional orders.
 
