@@ -26,3 +26,8 @@ Public sources refresh only on request. Each source can impose limits or be temp
 - [NHTSA](https://www.nhtsa.gov/nhtsa-datasets-and-apis) returns model-level US recall campaigns. Check individual applicability with the manufacturer.
 
 The existing connected FX strategy still requires authenticated market and news sources. Neither public reference data nor the offline simulations are used to place orders.
+
+
+## Updating the offline page
+
+Edit knowledge.json, retrieval.js or interactive.js and run `python rebuild.py` from the repository root. The script refreshes the embedded notes and downloads from artifacts/ and preserves the existing public résumé. Run `node check_search.cjs` after any change. For the voice-ordering study, run `python projects/fifteen-or-fifty/replay.py` and `node projects/fifteen-or-fifty/test.cjs`.

@@ -80,6 +80,8 @@ Then, with consent, run the rule silently on new draft lines. Use the median of 
 
 ### Try the replay
 
+Open [index.html](index.html) from the extracted repository and move the slider to ₹3,000. Run `node test.cjs` to check the browser calculations.
+
 Run `python3 replay.py` from this folder. It uses only the Python standard library. Each output row lists prompted IDs, flagged errors, missed errors and the remaining rupee gap. Try changing order G’s price from ₹400 to ₹374 and rerun. The original regression checks should fail. Can you explain which cutoff now misses G?
 
 [Back to the portfolio](../../README.md)

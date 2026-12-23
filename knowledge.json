@@ -1,36 +1,308 @@
 [
-{"id":"intro","title":"Profile & career direction","tags":"introduce yourself who is satyam about background tell me about yourself summary candidate","answer":"Kumar Satyam Tanti is an AI/ML engineer transitioning into Associate Product Management, AI Product Management and technical product roles. Based in Bengaluru, he combines experience in machine learning, automation and stakeholder reporting with an M.E. in Artificial Intelligence and a completed IIM Ranchi Product Management executive certificate. He is looking to take responsibility for customer problems, prioritization, AI quality and measurable outcomes, not simply model development.","source":"Latest AI & Technical PM resume · Dec 2026","link":"#profile","type":"Resume-reported"},
-{"id":"why","title":"Why product management?","tags":"why product manager switch transition motivation career aspiration hire why hire him fit APM","answer":"His stated direction is to bring the judgment he developed evaluating AI quality, cost and usability into product decisions. Document retrieval and customer support projects illustrate the connection between technical choices and user outcomes. He is a career switcher, not someone claiming years in a dedicated PM title; the case studies demonstrate how he would approach discovery, scope, release and measurement.","source":"Resume and portfolio product approach","link":"#practice","type":"Profile & approach"},
-{"id":"current","title":"Cenit Technologies","tags":"current employer company cenit work experience professional employment latest role client bosch ml engineer job timeline","answer":"The latest AI/Technical PM resume lists Machine Learning Engineer at Cenit Technologies (client: Bosch BGSW), Aug 2024–present. It reports image-information extraction reducing manual processing time by 45% with 98% classification accuracy, stakeholder dashboards, cloud reporting pipelines and a 60% reduction in model training time using few-shot learning. Confirm employment dates directly with Satyam before relying on them.","source":"Latest resume · page 1","link":"#profile","type":"Resume-reported"},
-{"id":"bosch","title":"Bosch BGSW · automotive engineering","tags":"bosch internship automotive infotainment robot framework testing regression audio stakeholder experience car vehicle","answer":"The resume lists an Associate Automation & ML Engineer internship, Jul 2023–May 2024. Work includes infotainment integration testing, Robot Framework automation, a visualization tool used by 20+ stakeholders, 30% improvement in audio tuning accuracy and 40% shorter regression testing time. These are resume-reported outcomes, not independently audited.","source":"Latest resume · page 1","link":"#profile","type":"Resume-reported"},
-{"id":"aircraft","title":"Innovative Pvt. Ltd.","tags":"innovative aircraft aeronautical previous first job inspection engineer early experience monitoring","answer":"The resume lists Engineer (internship followed by full-time employment), May 2021–Jul 2022. It reports automating 80% of monitoring and alerting tasks, reducing manual intervention by 50%, and improving inspection workflows. These are resume-reported outcomes.","source":"Latest resume · page 2","link":"#profile","type":"Resume-reported"},
-{"id":"education","title":"Education & product certification","tags":"education qualification degree college university iim ranchi product management certificate mba masters btech me graduation","answer":"Executive Certificate Programme in Product Management, IIM Ranchi (Sep 2025–Aug 2026); M.E. Artificial Intelligence, Chandigarh University (Aug 2022–Aug 2024); B.Tech Aeronautical Engineering, DCRUST (Aug 2016–Aug 2020). The certificate is an executive programme, not an MBA.","source":"Latest resume · page 2","link":"#profile","type":"Resume-reported"},
-{"id":"certs","title":"Certifications & publications","tags":"certifications certificates duke ibm google azure ai 900 publications research paper academic","answer":"The resume lists AI Product Management (Duke University), IBM Generative AI Product Managers, Google Business Intelligence Professional Certificate and Microsoft Azure AI Fundamentals (AI-900). It also lists a research and a review paper on plant leaf disease classification. Credentials and publication details can be confirmed directly with Satyam.","source":"Latest resume · page 2","link":"#profile","type":"Resume-reported"},
-{"id":"document","title":"Document Intelligence Platform","tags":"rag document intelligence retrieval search lookup cost latency relevance business impact project shipped users customer enterprise 70 18","answer":"The resume describes a natural-language document search tool with 70% shorter lookup time, approximately two-thirds lower inference cost with less than 2% accuracy loss, and 18% better answer relevance after a feedback loop. This is a strong AI product trade-off example. User counts, evaluation protocol and deployment details are not supplied; ask Satyam for the underlying measurement evidence.","source":"Latest resume · page 2","link":"#profile","type":"Resume-reported"},
-{"id":"support","title":"Customer Support Chatbot","tags":"customer support chatbot gpt bedrock langchain query resolution 40 customer service conversational ai professional project","answer":"The resume describes a GPT-4o, LangChain and Amazon Bedrock customer support chatbot that reduced query resolution time by 40%. It does not specify customer volumes, deployment scope or the measurement protocol. A product discussion can focus on escalation, helpfulness, response latency and resolution quality.","source":"Latest resume · page 2","link":"#profile","type":"Resume-reported"},
-{"id":"otherprojects","title":"Additional ML projects","tags":"customer satisfaction prediction 93 health information assistant gemini zenml mlflow medical","answer":"The resume reports a customer satisfaction prediction model with 93% accuracy and ZenML/MLflow workflow management, plus a Gemini 1.5 Pro/LangChain health information assistant using retrieval. The resume does not establish real-world clinical validation or production deployment.","source":"Latest resume · page 2","link":"#profile","type":"Resume-reported"},
-{"id":"skills","title":"AI engineering & technical skills","tags":"skills tech stack tools programming python sql cloud aws sagemaker bigquery vertex fastapi ci cd ml machine learning nlp computer vision",
-"answer":"Resume-listed skills include Python, SQL, Pandas, NumPy, Plotly, BigQuery, FastAPI, REST APIs, automated testing, CI/CD, AWS Bedrock, SageMaker, Vertex AI, LangChain and FAISS. Product-relevant capabilities include stakeholder reporting, AI evaluation, business analysis and translating quality, cost and processing time into decisions.","source":"Latest resume · page 1","link":"#profile","type":"Resume-reported"},
-{"id":"autopulse","title":"AutoPulse AI · product operations","tags":"autopulse automotive ev connected vehicle product operations prototype release ota rice customer complaints fleet reliability",
-"answer":"AutoPulse AI is an AI-assisted local automotive product intelligence prototype. It connects simulated telemetry and complaint analysis to RICE prioritization, opportunity ownership, release reviews and outcome tracking. The initial buyer hypothesis is a connected-vehicle product or QA team. Its synthetic-data model experiments and local tests are software evidence, not customer adoption or production safety validation.","source":"AutoPulse case study & local prototype","link":"#autopulse","type":"Prototype evidence"},
-{"id":"fx","title":"FX Atlas · quantitative AI research","tags":"fx atlas forex trading fintech finance multi agent model benchmark gru transformer risk governor quantitative investment returns",
-"answer":"FX Atlas Ultimate is an AI-assisted local paper-trading research prototype with market-data adapters, a model laboratory, competing strategies, risk gates and decision passports. Eight candidates were evaluated on a synthetic holdout; GRU ROC-AUC was 0.6007 in that experiment. There is no verified live profitability or real-money execution. This case illustrates model governance and refusing to act when evidence is weak.","source":"FX Atlas case study & synthetic experiment","link":"#fxatlas","type":"Prototype evidence"},
-{"id":"career","title":"CareerBridge AI · career mobility","tags":"careerbridge career bridge hrtech edtech career switchers skill gap roadmap portfolio job matching",
-"answer":"CareerBridge AI is an independent concept and interactive exercise that maps target-role requirements to work samples and next actions. Its design avoids treating an unsupported AI employability score as a hiring decision. A pilot would measure evidence completion and quality, not just resume uploads. No launch or user adoption is claimed.","source":"CareerBridge case study","link":"#careerbridge","type":"Concept"},
-{"id":"firsttask","title":"First Task · inclusive onboarding","tags":"first task karya odia language worker onboarding transcription low literacy training accessibility completion rate learning",
-"answer":"First Task is an unsolicited Karya-inspired design study, not work for Karya. It proposes audio-first instructions, keyboard readiness checks, safe practice and immediate local-language feedback. The north-star metric is independent first-three-task success within seven days, with all eligible training starters in the denominator. No worker research or launch is claimed.","source":"First Task case study","link":"#firsttask","type":"Concept"},
-{"id":"evalops","title":"EvalOps · enterprise AI quality","tags":"evalops flagship market enterprise ai evaluation rag hallucination groundedness observability agent quality release eval llm cost quality gate",
-"answer":"EvalOps is a market-researched concept with a working synthetic evaluation laboratory. It helps AI product owners decide which RAG release to ship by comparing correct grounded answers, abstention, false acceptance, cost and latency. The demo uses a fixed labeled toy dataset; it is not an enterprise deployment. The proposed wedge is a release-decision workflow rather than another observability chart.","source":"EvalOps case study · Microsoft & NIST references","link":"#evalops","type":"Interactive concept"},
-{"id":"prioritize","title":"Product prioritization approach","tags":"prioritization prioritize rice framework roadmap backlog requirements prd mvp product strategy tradeoff trade off",
-"answer":"The portfolio uses problem severity and evidence first, then RICE (reach × impact × confidence ÷ effort) to compare non-mandatory opportunities. Safety, privacy and contractual obligations are release constraints, not items to trade away for a high score. Start with a small MVP, write acceptance criteria, assign owners and evaluate outcomes after release.","source":"Product thinking and AutoPulse RICE lab","link":"#practice","type":"Proposed approach"},
-{"id":"metrics","title":"Product metrics and experiments","tags":"metrics kpi north star success experiment ab test a/b analytics measurement activation retention validation discovery customer interview",
-"answer":"Start with the user outcome and denominator, then choose guardrails. For AI answers: independently judged useful and grounded answers per eligible request, with harmful false acceptance, p95 latency and cost as guardrails. For training: independent task quality instead of course completion. Define the baseline, randomization unit, success threshold and stopping rules before a pilot. These are proposed approaches, not completed user studies.","source":"Product thinking & EvalOps / First Task case studies","link":"#evalops","type":"Proposed approach"},
-{"id":"governance","title":"AI safety and governance","tags":"responsible ai governance risk bias fairness hallucinations safety monitoring model drift privacy evaluation human fallback",
-"answer":"The product approach separates the prediction or generation layer from deterministic release and risk controls. Use labeled holdouts, source attribution, abstention when evidence is missing, human review for high-risk failures, privacy controls and monitoring. Track model quality by user segment and document limitations; a higher offline score alone should not trigger release.","source":"EvalOps and FX Atlas case studies","link":"#evalops","type":"Proposed approach"},
-{"id":"status","title":"What has actually shipped?","tags":"shipped production live deployed real users traction revenue actual results evidence launched launch github demo validation ownership ai assisted",
-"answer":"AutoPulse AI and FX Atlas are working local, AI-assisted prototypes with synthetic experiments. CareerBridge, First Task and EvalOps are independent concepts with interactive demonstrations. None is presented as a commercially launched or customer-validated product. Professional project metrics are from the resume; the available portfolio does not independently verify them. Ask Satyam what he personally implemented and validated.","source":"Portfolio evidence policy","link":"#about","type":"Evidence boundary"},
-{"id":"contact","title":"Resume & contact","tags":"resume cv download contact email phone linkedin github kaggle reach connect availability location remote salary notice period",
-"answer":"Satyam is based in Bengaluru and open to product roles including remote India. His public resume and LinkedIn, GitHub and Kaggle links are available in the resume hub. Compensation, notice period, private contact details and interview availability should be confirmed directly with him; they are not published here.","source":"Resume hub","link":"#resume","type":"Public profile"},
-{"id":"architecture","title":"How this portfolio assistant works","tags":"assistant chatbot how works rag architecture bm25 retrieval search model llm ai portfolio chat citations hallucination",
-"answer":"The default assistant runs in the browser using a BM25-style weighted lexical search over curated evidence entries, with source links, a limited follow-up context and an out-of-scope fallback. It returns reviewed excerpts rather than generating new biographical facts. It does not send questions to a server or use an LLM in static mode. Its retrieval is tested against a small curated benchmark.","source":"Assistant architecture & evaluation","link":"#assistantLab","type":"Implemented software"}
+  {
+    "id": "queue-sense",
+    "title": "Queue Sense",
+    "tags": "support tickets automatic routing classifier human review Naive Bayes",
+    "answer": "At a threshold of 70%, six of twelve fictional tickets reach a team automatically. The other six need review.",
+    "link": "#queue-sense",
+    "source": "Queue Sense",
+    "type": "ML experiment"
+  },
+  {
+    "id": "forecast-bench",
+    "title": "Forecast Bench",
+    "tags": "invoice daily currency ridge forecast US dollar INR benchmark",
+    "answer": "On the saved USD/INR sample, ridge regression wins 12 of 30 comparisons at the default window. Carrying the last rate forward has lower mean absolute error.",
+    "link": "#forecast-bench",
+    "source": "Forecast Bench",
+    "type": "ML experiment"
+  },
+  {
+    "id": "dispute-desk",
+    "title": "Dispute Desk",
+    "tags": "Payments Which dispute should get the next review slot?",
+    "answer": "Dispute Desk uses simulated data. With two reviewers and half-hour reviews, sorting by deadline takes late cases from four to zero. The trade-off is how long an older case may wait. The simulation assumes equal service times and no new arrivals. Its deadlines have no regulatory meaning.",
+    "link": "#dispute-desk",
+    "source": "Dispute Desk",
+    "type": "Simulation"
+  },
+  {
+    "id": "cell-watch",
+    "title": "Cell Watch",
+    "tags": "EV fleet Does one low reading justify a workshop visit?",
+    "answer": "Cell Watch uses simulated data. The median catches EV-4 despite its latest rebound. It also drops two isolated low readings from the flag list. Those need a repeat check. Capacity estimates cannot determine driving safety. This exercise has no vehicle connection and provides no service recommendation.",
+    "link": "#cell-watch",
+    "source": "Cell Watch",
+    "type": "Simulation"
+  },
+  {
+    "id": "site-signal",
+    "title": "Site Signal",
+    "tags": "Healthcare quality Can an average hide a struggling site?",
+    "answer": "Site Signal uses simulated data. Site C contributes just 20 of 1,000 examples. Twelve correct results there barely move the overall score, even though eight cases disagree with the labels. These invented counts say nothing about clinical performance. This is an offline monitoring exercise with no diagnostic or care function.",
+    "link": "#site-signal",
+    "source": "Site Signal",
+    "type": "Simulation"
+  },
+  {
+    "id": "return-lens",
+    "title": "Return Lens",
+    "tags": "E-commerce Where would better sizing information help most?",
+    "answer": "Return Lens uses simulated data. Boots and belts have the highest raw rates. Jackets and jeans account for 270 fit returns in the next sample. Reach matters when the team can edit only two pages. The forecast assumes similar demand. Selected returns are potential reach. The test cannot estimate how many a rewrite would prevent.",
+    "link": "#return-lens",
+    "source": "Return Lens",
+    "type": "Simulation"
+  },
+  {
+    "id": "recall-check",
+    "title": "Recall Check",
+    "tags": "Learning Who still needs practice after finishing a lesson?",
+    "answer": "Recall Check uses simulated data. The three least complete learners all passed the later test. Three others finished at least 94% of the lesson and still fell short. Small invented cohorts omit language and device barriers. Finding a struggling learner does not prove the additional practice helped.",
+    "link": "#recall-check",
+    "source": "Recall Check",
+    "type": "Simulation"
+  },
+  {
+    "id": "claim-check",
+    "title": "Claim Check",
+    "tags": "Enterprise search Can a cited answer still be wrong?",
+    "answer": "Claim Check uses simulated data. The storage claim passes every check. Its cited source says 5 GB, while the current answer key says 8 GB. Even a matching value needs version control. This checks structured values only. It cannot interpret arbitrary text, distinguish every obsolete policy or establish factual accuracy.",
+    "link": "#claim-check",
+    "source": "Claim Check",
+    "type": "Simulation"
+  },
+  {
+    "id": "voice-map",
+    "title": "Voice Map",
+    "tags": "Product operations Is the loudest issue the most widespread?",
+    "answer": "Voice Map uses simulated data. Login generates 13 messages from two accounts. Choosing export and search reaches ten distinct accounts, with one account shared by both themes. Shared accounts and silent users distort reach. Counts describe the observed inbox only. Overlapping themes can make simple ranking suboptimal.",
+    "link": "#voice-map",
+    "source": "Voice Map",
+    "type": "Simulation"
+  },
+  {
+    "id": "cleartrace",
+    "title": "ClearTrace · Payment reconciliation",
+    "tags": "cleartrace fintech payments reconciliation billing duplicate payment retry precision bank issuer operations",
+    "answer": "ClearTrace uses bank and issuer evidence to explain an unresolved card bill. On a synthetic holdout, logistic regression surfaced 34 repeat attempts in 50 reviews versus 19 for oldest first. It missed 111 of 145, so all customers get a clearer receipt. This does not establish prevention or savings.",
+    "link": "#cleartrace",
+    "source": "ClearTrace case study",
+    "type": "Synthetic prototype"
+  },
+  {
+    "id": "intro",
+    "title": "Profile & career direction",
+    "tags": "introduce yourself who is satyam about background tell me about yourself summary candidate",
+    "answer": "I’m Kumar Satyam Tanti, a machine learning engineer in Bengaluru. My background spans automotive testing, ML and product management training at IIM Ranchi.",
+    "source": "Portfolio",
+    "link": "#profile",
+    "type": "Background"
+  },
+  {
+    "id": "why",
+    "title": "Why product management?",
+    "tags": "why product manager switch transition motivation career aspiration hire why hire him fit APM",
+    "answer": "While working on AI systems I found myself asking who should act on a prediction and what happens when it’s wrong. That’s why I’m moving into product management.",
+    "source": "Portfolio",
+    "link": "#practice",
+    "type": "Background"
+  },
+  {
+    "id": "current",
+    "title": "Cenit Technologies",
+    "tags": "current employer company cenit work experience professional employment latest role client bosch ml engineer job timeline",
+    "answer": "My engineering experience includes image extraction, few-shot learning and reporting at Cenit Technologies for Bosch BGSW.",
+    "source": "Portfolio",
+    "link": "#profile",
+    "type": "Background"
+  },
+  {
+    "id": "bosch",
+    "title": "Bosch BGSW · automotive engineering",
+    "tags": "bosch internship automotive infotainment robot framework testing regression audio stakeholder experience car vehicle",
+    "answer": "During my Bosch BGSW internship I automated infotainment tests with Robot Framework and visualised the results.",
+    "source": "Portfolio",
+    "link": "#profile",
+    "type": "Background"
+  },
+  {
+    "id": "aircraft",
+    "title": "Innovative Pvt. Ltd.",
+    "tags": "innovative aircraft aeronautical previous first job inspection engineer early experience monitoring",
+    "answer": "The resume lists Engineer (internship followed by full-time employment), May 2021–Jul 2022. It reports automating 80% of monitoring and alerting tasks, reducing manual intervention by 50%, and improving inspection workflows. These are resume-reported outcomes.",
+    "source": "Latest resume · page 2",
+    "link": "#profile",
+    "type": "Resume-reported"
+  },
+  {
+    "id": "education",
+    "title": "Education & product certification",
+    "tags": "education qualification degree college university iim ranchi product management certificate mba masters btech me graduation",
+    "answer": "Executive Certificate Programme in Product Management, IIM Ranchi (Sep 2025–Aug 2026); M.E. Artificial Intelligence, Chandigarh University (Aug 2022–Aug 2024); B.Tech Aeronautical Engineering, DCRUST (Aug 2016–Aug 2020). The certificate is an executive programme, not an MBA.",
+    "source": "Latest resume · page 2",
+    "link": "#profile",
+    "type": "Resume-reported"
+  },
+  {
+    "id": "certs",
+    "title": "Certifications & publications",
+    "tags": "certifications certificates duke ibm google azure ai 900 publications research paper academic",
+    "answer": "The resume lists AI Product Management (Duke University), IBM Generative AI Product Managers, Google Business Intelligence Professional Certificate and Microsoft Azure AI Fundamentals (AI-900). It also lists a research and a review paper on plant leaf disease classification. Credentials and publication details can be confirmed directly with Satyam.",
+    "source": "Latest resume · page 2",
+    "link": "#profile",
+    "type": "Resume-reported"
+  },
+  {
+    "id": "document",
+    "title": "Document Intelligence Platform",
+    "tags": "rag document intelligence retrieval search lookup cost latency relevance business impact project shipped users customer enterprise 70 18",
+    "answer": "I worked on document search and evaluated relevance, retrieval time and inference cost. In my portfolio, EvalOps shows how I’d test whether an answer is safe to accept.",
+    "source": "Portfolio",
+    "link": "#profile",
+    "type": "Background"
+  },
+  {
+    "id": "support",
+    "title": "Customer Support Chatbot",
+    "tags": "customer support chatbot gpt bedrock langchain query resolution 40 customer service conversational ai professional project",
+    "answer": "I worked on a support chatbot using GPT-4o, LangChain and Amazon Bedrock. I’d evaluate resolution separately from escalation.",
+    "source": "Portfolio",
+    "link": "#profile",
+    "type": "Background"
+  },
+  {
+    "id": "otherprojects",
+    "title": "Additional ML projects",
+    "tags": "customer satisfaction prediction 93 health information assistant gemini zenml mlflow medical",
+    "answer": "The resume reports a customer satisfaction prediction model with 93% accuracy and ZenML/MLflow workflow management, plus a Gemini 1.5 Pro/LangChain health information assistant using retrieval. The resume does not establish real-world clinical validation or production deployment.",
+    "source": "Latest resume · page 2",
+    "link": "#profile",
+    "type": "Resume-reported"
+  },
+  {
+    "id": "skills",
+    "title": "AI engineering & technical skills",
+    "tags": "skills tech stack tools programming python sql cloud aws sagemaker bigquery vertex fastapi ci cd ml machine learning nlp computer vision",
+    "answer": "Resume-listed skills include Python, SQL, Pandas, NumPy, Plotly, BigQuery, FastAPI, REST APIs, automated testing, CI/CD, AWS Bedrock, SageMaker, Vertex AI, LangChain and FAISS. Product-relevant capabilities include stakeholder reporting, AI evaluation, business analysis and translating quality, cost and processing time into decisions.",
+    "source": "Latest resume · page 1",
+    "link": "#profile",
+    "type": "Resume-reported"
+  },
+  {
+    "id": "autopulse",
+    "title": "AutoPulse AI · product operations",
+    "tags": "autopulse automotive ev connected vehicle product operations prototype release ota rice customer complaints fleet reliability",
+    "answer": "AutoPulse AI is a local automotive product intelligence prototype. It connects simulated telemetry and complaint analysis to RICE prioritization, opportunity ownership, release reviews and outcome tracking. The initial buyer hypothesis is a connected-vehicle product or QA team. Its synthetic-data model experiments and local tests are software evidence, not customer adoption or production safety validation.",
+    "source": "AutoPulse case study & local prototype",
+    "link": "#autopulse",
+    "type": "Prototype evidence"
+  },
+  {
+    "id": "fx",
+    "title": "FX Atlas · quantitative AI research",
+    "tags": "fx atlas forex trading fintech finance multi agent model benchmark gru transformer risk governor quantitative investment returns",
+    "answer": "FX Atlas Ultimate is a local paper-trading research prototype with market-data adapters, a model laboratory, competing strategies, risk gates and decision passports. Eight candidates were evaluated on a synthetic holdout; GRU ROC-AUC was 0.6007 in that experiment. There is no verified live profitability or real-money execution. This case illustrates model governance and refusing to act when evidence is weak.",
+    "source": "FX Atlas case study & synthetic experiment",
+    "link": "#fxatlas",
+    "type": "Prototype evidence"
+  },
+  {
+    "id": "career",
+    "title": "CareerBridge AI · career mobility",
+    "tags": "careerbridge career bridge hrtech edtech career switchers skill gap roadmap portfolio job matching",
+    "answer": "CareerBridge AI is an independent concept and interactive exercise that maps target-role requirements to work samples and next actions. Its design avoids treating an unsupported AI employability score as a hiring decision. A pilot would measure evidence completion and quality, not just resume uploads. No launch or user adoption is claimed.",
+    "source": "CareerBridge case study",
+    "link": "#careerbridge",
+    "type": "Concept"
+  },
+  {
+    "id": "firsttask",
+    "title": "First Task · inclusive onboarding",
+    "tags": "first task karya odia language worker onboarding transcription low literacy training accessibility completion rate learning",
+    "answer": "First Task is an unsolicited Karya-inspired design study, not work for Karya. It proposes audio-first instructions, keyboard readiness checks, safe practice and immediate local-language feedback. The north-star metric is independent first-three-task success within seven days, with all eligible training starters in the denominator. No worker research or launch is claimed.",
+    "source": "First Task case study",
+    "link": "#firsttask",
+    "type": "Concept"
+  },
+  {
+    "id": "evalops",
+    "title": "EvalOps · enterprise AI quality",
+    "tags": "evalops flagship market enterprise ai evaluation rag hallucination groundedness observability agent quality release eval llm cost quality gate",
+    "answer": "EvalOps is a market-researched concept with a working synthetic evaluation laboratory. It helps AI product owners decide which RAG release to ship by comparing correct grounded answers, abstention, false acceptance, cost and latency. The demo uses a fixed labeled toy dataset; it is not an enterprise deployment. The proposed wedge is a release-decision workflow rather than another observability chart.",
+    "source": "EvalOps case study · Microsoft & NIST references",
+    "link": "#evalops",
+    "type": "Interactive concept"
+  },
+  {
+    "id": "prioritize",
+    "title": "Product prioritization approach",
+    "tags": "prioritization prioritize rice framework roadmap backlog requirements prd mvp product strategy tradeoff trade off",
+    "answer": "The portfolio uses problem severity and evidence first, then RICE (reach × impact × confidence ÷ effort) to compare non-mandatory opportunities. Safety, privacy and contractual obligations are release constraints, not items to trade away for a high score. Start with a small MVP, write acceptance criteria, assign owners and evaluate outcomes after release.",
+    "source": "Product thinking and AutoPulse RICE lab",
+    "link": "#practice",
+    "type": "Proposed approach"
+  },
+  {
+    "id": "metrics",
+    "title": "Product metrics and experiments",
+    "tags": "metrics kpi north star success experiment ab test a/b analytics measurement activation retention validation discovery customer interview",
+    "answer": "Start with the user outcome and denominator, then choose guardrails. For AI answers: independently judged useful and grounded answers per eligible request, with harmful false acceptance, p95 latency and cost as guardrails. For training: independent task quality instead of course completion. Define the baseline, randomization unit, success threshold and stopping rules before a pilot. These are proposed approaches, not completed user studies.",
+    "source": "Product thinking & EvalOps / First Task case studies",
+    "link": "#evalops",
+    "type": "Proposed approach"
+  },
+  {
+    "id": "governance",
+    "title": "AI safety and governance",
+    "tags": "responsible ai governance risk bias fairness hallucinations safety monitoring model drift privacy evaluation human fallback",
+    "answer": "The product approach separates the prediction or generation layer from deterministic release and risk controls. Use labeled holdouts, source attribution, abstention when evidence is missing, human review for high-risk failures, privacy controls and monitoring. Track model quality by user segment and document limitations; a higher offline score alone should not trigger release.",
+    "source": "EvalOps and FX Atlas case studies",
+    "link": "#evalops",
+    "type": "Proposed approach"
+  },
+  {
+    "id": "status",
+    "title": "What has actually shipped?",
+    "tags": "shipped production live deployed real users traction revenue actual results evidence launched launch github demo validation ownership ai assisted",
+    "answer": "ClearTrace, AutoPulse AI and FX Atlas are working local prototypes with synthetic experiments. CareerBridge, First Task and EvalOps are independent concepts with interactive demonstrations. None is presented as a commercially launched or customer-validated product. Professional project metrics are from the resume; the available portfolio does not independently verify them. Ask Satyam what he personally implemented and validated.",
+    "source": "Portfolio evidence policy",
+    "link": "#about",
+    "type": "Evidence boundary"
+  },
+  {
+    "id": "contact",
+    "title": "Resume & contact",
+    "tags": "resume cv download contact email phone linkedin github kaggle reach connect availability location remote salary notice period",
+    "answer": "I’m based in Bengaluru and open to product roles in India. You can contact me on LinkedIn.",
+    "source": "Portfolio",
+    "link": "#resume",
+    "type": "Background"
+  },
+  {
+    "id": "architecture",
+    "title": "How this portfolio assistant works",
+    "tags": "assistant chatbot how works rag architecture bm25 retrieval search model llm ai portfolio chat citations hallucination",
+    "answer": "This search ranks locally stored notes and links each result to a section on this site. It uses keyword overlap and aliases and can return no match.",
+    "source": "Portfolio",
+    "link": "#assistantLab",
+    "type": "Background"
+  },
+  {
+    "id": "voice-orders",
+    "title": "Fifteen or fifty?",
+    "tags": "voice ordering kirana milk cartons speech quantity shopkeeper fifteen fifty",
+    "answer": "I replayed 12 fictional orders. Adding an unusual-quantity check to the confidence rule flagged three of four mistakes and asked for six confirmations. I would let the shopkeeper decide.",
+    "source": "Voice ordering replay",
+    "link": "#voice-orders",
+    "type": "Case study"
+  },
+  {
+    "id": "metro-exit",
+    "title": "Before the fork",
+    "tags": "google maps metro offline navigation station exit directions route",
+    "answer": "I designed a saved metro exit instruction for a rider who loses signal underground. I would measure how often riders take the correct exit on the first try.",
+    "source": "Before the fork",
+    "link": "#metro-exit",
+    "type": "Case study"
+  }
 ]

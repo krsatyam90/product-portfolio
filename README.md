@@ -1,19 +1,36 @@
 # Kumar Satyam Tanti
-**AI engineering and product management · Bengaluru**
 
-I build prototypes to explore decisions in payments, automotive software and AI products. Each study identifies what evidence would change my recommendation.
+**Machine learning engineer moving into product management · Bengaluru, India**
 
-## New case study · [Before the Fork](projects/before-the-fork/)
+[LinkedIn](https://www.linkedin.com/in/satyam-gangwal/) · [GitHub](https://github.com/krsatyam90) · [Download all demos](https://github.com/krsatyam90/product-portfolio/archive/refs/heads/main.zip)
 
-You can see the building where you have your interview. There’s just one problem. You came out on the wrong side of the road. [Here’s the small Google Maps prototype I built to explore that moment.](projects/before-the-fork/)
+My work in automotive testing taught me to ask what a passing test actually proves. I keep coming back to that question in product work. A speech model can be confident and still order the wrong quantity. A bank can confirm a debit while the bill is still unpaid.
 
-[![Before the Fork — a saved exit instruction on a fictional Bengaluru metro trip](projects/before-the-fork/fork.svg)](projects/before-the-fork/)
+## Where to start
 
-## Voice ordering · [Fifteen or fifty?](projects/fifteen-or-fifty/)
+| Study | My decision | How to check it |
+| --- | --- | --- |
+| [Fifteen or fifty?](projects/fifteen-or-fifty/) | Ask for confirmation when a quantity looks unusually expensive, even if the speech score is high. | Change the threshold from ₹5,000 to ₹3,000 and look at order G. |
+| [Before the fork](projects/before-the-fork/) | Save the exit instruction before the rider loses signal. | Let the instruction age, then close the suggested exit. |
+| [ClearTrace](projects/cleartrace/) | Show customers what the bank confirmed and keep conflicting payment records visible. | Replay a debit and compare a posting with a reversal. |
 
-A shopkeeper asks for 15 cartons of milk. Her voice assistant hears 50. [Choose when to interrupt her](projects/fifteen-or-fifty/), then test your decision against 12 fictional orders.
+These are independent case studies with fictional data. Download the ZIP, extract it and open `index.html` to run the demos in your browser. The case studies below are also readable directly on GitHub.
 
-[![Voice ordering case study with an illustrated ₹16,800 quantity error](projects/fifteen-or-fifty/counter.svg)](projects/fifteen-or-fifty/)
+## Fifteen or fifty?
+
+[![A shopkeeper orders 15 cartons but the draft says 50](projects/fifteen-or-fifty/counter.svg)](projects/fifteen-or-fifty/)
+
+On my 12 sample orders, a confidence check alone caught one of four mistakes. Adding a ₹5,000 check against the usual order caught three. The cost was three extra interruptions. I’d test whether shopkeepers actually correct more errors before asking everyone to confirm more often.
+
+[Read the full study](projects/fifteen-or-fifty/) · [Reproduce the calculation](projects/fifteen-or-fifty/replay.py)
+
+## Before the fork
+
+[![Metro guidance for a fictional Bengaluru journey](projects/before-the-fork/fork.svg)](projects/before-the-fork/)
+
+I’d measure the share of riders who leave through the correct exit on their first try. A tap on a directions card can’t tell me whether they reached the right side of the road.
+
+[Read the navigation study](projects/before-the-fork/) · [Check the sample size](projects/before-the-fork/planning.py)
 
 ## Model decisions
 
@@ -26,7 +43,7 @@ A shopkeeper asks for 15 cartons of milk. Her voice assistant hears 50. [Choose 
 
 [Run and test guide](RUNBOOK.md) · [Vehicle recall lookup](projects/recalls) · [Odia practice](projects/firsttask) · [Evidence planner](projects/careerbridge)
 
-## Featured project — ClearTrace
+## ClearTrace
 
 What should a payment app show when a bank confirms a debit but the card issuer has yet to confirm the credit?
 

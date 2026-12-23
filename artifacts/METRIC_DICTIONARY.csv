@@ -1,0 +1,12 @@
+product,metric,numerator_or_measure,denominator_or_scope,window,proposed_target,guardrail
+AutoPulse,decision preparation time,median minutes to evidence-linked decision,paired completed task trials,pilot,30% lower than baseline,no reduction in rubric quality
+AutoPulse,evidence coverage,opportunities with verified source and owner,all reviewed opportunities,weekly,90% or more,no misleading synthetic labels
+AutoPulse,outcome accountability,closed opportunities with baseline target observed metric,all closed opportunities,monthly,100%,no unauthorized closure
+FX Atlas,evidence completeness,passports with required fields,all completed scans,weekly,100%,no secret keys in logs
+FX Atlas,reproducibility,matching replay results,sampled decisions,weekly,100%,preserve model and data versions
+FX Atlas,risk bypass,unauthorized simulated entries,all attempted entries,test run,0,no live order routing
+CareerBridge,artifact success,activated users with one reviewed artifact,all randomized activated users,14 days,60% treatment hypothesis,no fabricated credentials
+CareerBridge,activation,users with saved role and evidence map,eligible invited users,7 days,baseline first,no privacy complaints
+First Task,independent task success,workers with 3 independent quality-passing tasks,all eligible workers who started training,7 days,baseline first,no payment penalty
+First Task,training completion,workers finishing training,all eligible workers who started training,7 days,diagnostic only,not a substitute for task success
+First Task,character error rate,edit distance to reviewed reference,total reference characters,per task,baseline first,track language and device gaps

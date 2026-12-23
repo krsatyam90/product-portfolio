@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fifteen or fifty? | Kumar Satyam Tanti</title>
+<style>
+*{box-sizing:border-box}body{background:#f9f6ed;color:#1c342d;margin:auto;padding:32px 5%;max-width:1100px;font:17px/1.6 system-ui}header,.cards,.intro{display:flex;justify-content:space-between;gap:20px;align-items:center;flex-wrap:wrap}a{color:#13604c;font-weight:600}h1{font:normal clamp(46px,6vw,75px)/1.05 Georgia;margin:20px 0}h2{font-size:22px}small{color:#655635}.intro>*{flex:1;min-width:min(100%,320px)}img{width:100%;max-width:480px}article{background:white;border:1px solid #dbdcd5;border-radius:16px;padding:22px;margin-top:26px}.cards>div{background:#e6f2ec;padding:16px;flex:1;min-width:150px;border-radius:9px}.cards b{font-size:28px;display:block}input,select{max-width:100%;display:block;width:100%;margin:10px 0 18px;font:inherit;accent-color:#236652;padding:8px}table{font-size:15px;width:100%;text-align:left;border-collapse:collapse;white-space:nowrap}th,td{padding:12px;border-bottom:1px solid #e9e6dd}tr.miss{background:#ffebd6}footer{margin:35px 0}label{font-weight:600}
+</style></head><body>
+<header><a href="../../index.html#stories">← Kumar Satyam Tanti</a><small>Independent study · 12 fictional orders</small></header>
+<div class="intro"><div><h1>Fifteen or fifty?</h1><p>Meera asks for 15 cartons of milk. Her phone puts 50 in the basket. At ₹480 a carton, that’s ₹16,800 extra. The model’s confidence score is 0.96.</p><p>When should the app interrupt her to double-check?</p></div><img src="counter.svg" alt="A voice order with a choice of 15, 50 or a different amount"></div>
+<article><label for="rule">When to ask for confirmation</label>
+<select id="rule"><option value="combined">Low confidence or an unusual order</option><option value="score">Confidence below 0.80</option><option value="all">Every order</option><option value="none">Never</option></select>
+<label for="cutoff">Difference from the usual basket value · <output id="limit"></output></label>
+<input id="cutoff" type="range" min="0" max="20000" step="500" value="5000">
+<div id="result" aria-live="polite"></div>
+<p>Try ₹3,000. Which additional order gets checked? A prompt can flag a mistake, but only the shopkeeper can confirm the intended quantity.</p>
+<div style="overflow:auto"><table><thead><tr><th>Order</th><th>Usual</th><th>Spoken</th><th>Draft</th><th>Unit price</th><th>Score</th><th>Review</th></tr></thead><tbody id="detail"></tbody></table></div>
+</article>
+<h2>What I’d test in a shop</h2><p>I’d let a shopkeeper keep the draft quantity, choose the usual one or enter another number. Before expanding the test, I’d check how many wrong quantities made it through checkout and how often someone changed a correct order by mistake.</p>
+<p>The rule only sees the draft, usual quantity, confidence and unit price. I use the spoken quantity afterwards to score mistakes. The unflagged value is the sum of absolute differences between spoken and drafted quantities multiplied by unit price. It doesn’t measure actual losses.</p>
+<footer><a href="https://github.com/krsatyam90/product-portfolio/tree/main/projects/fifteen-or-fifty">Read the study and Python replay ↗</a></footer>
+<script>
+const orders=[["A", 15, 50, 15, 480, "0.96"], ["B", 12, 12, 12, 300, "0.71"], ["C", 4, 4, 3, 240, "0.95"], ["D", 8, 18, 8, 140, "0.68"], ["E", 30, 30, 10, 380, "0.97"], ["F", 6, 6, 6, 125, "0.89"], ["G", 20, 12, 20, 400, "0.94"], ["H", 5, 5, 4, 200, "0.75"], ["I", 3, 3, 3, 150, "0.98"], ["J", 10, 10, 10, 390, "0.81"], ["K", 40, 14, 40, 350, "0.92"], ["L", 7, 7, 5, 120, "0.99"]]
+const get=id=>document.getElementById(id)
+function evaluate(rule,cutoff){
+ let asks=0,hits=0,missed=0,value=0,rows=''
+ for(const [id,spoken,draft,usual,price,score] of orders){
+  const ask=rule==='all'||(rule!=='none'&&(Number(score)<.8||rule==='combined'&&Math.abs(draft-usual)*price>=cutoff))
+  const wrong=spoken!==draft
+  if(ask)asks++
+  if(ask&&wrong)hits++
+  if(!ask&&wrong){missed++;value+=Math.abs(spoken-draft)*price}
+  const status=ask?(wrong?'Flagged mistake':'Asked on correct order'):(wrong?'Missed mistake':'No interruption')
+  rows+='<tr class="'+(wrong&&!ask?'miss':'')+'">'+[id,usual,spoken,draft,'₹'+price,score,status].map(c=>'<td>'+c+'</td>').join('')+'</tr>'
+ }
+ return {asks,hits,missed,value,rows}
+}
+function show(){
+ const rule=get('rule').value,cut=Number(get('cutoff').value),r=evaluate(rule,cut)
+ get('cutoff').disabled=rule!=='combined'
+ get('limit').textContent=rule==='combined'?'₹'+cut.toLocaleString('en-IN'):'Unused by this rule'
+ get('result').innerHTML='<div class="cards"><div>Prompts<b>'+r.asks+' / 12</b></div><div>Errors flagged<b>'+r.hits+' / 4</b></div><div>Unflagged value<b>₹'+r.value.toLocaleString('en-IN')+'</b></div></div>'
+ get('detail').innerHTML=r.rows
+}
+get('cutoff').oninput=get('rule').onchange=show
+show()
+</script></body></html>
