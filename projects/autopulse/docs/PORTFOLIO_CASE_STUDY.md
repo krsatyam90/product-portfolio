@@ -1,24 +1,25 @@
-# AutoPulse portfolio case study
+# Would I expand this rollout?
 
-## Narrative
-Automotive teams can have vehicle telemetry, QA defect logs and customer complaints in different tools. The portfolio hypothesis is that a decision workspace can reduce reconciliation overhead. AutoPulse connects evidence, RICE prioritization, release reviews and outcome tracking. Its ML layer demonstrates model selection, not model complexity for its own sake. On the original synthetic held-out dataset, Logistic Regression led two more complex classifiers (ROC-AUC 0.7720); this is not field performance. Phase 4 adds a redesigned interface and Phase 5 adds research and validation workflow. Phase 6 provides deployable configuration and local tests, not a live hosted service.
+Imagine a team has pushed a vehicle software update to 1,000 cars. It succeeded on 982. The dashboard shows 98.2%, but the first thing I’d ask is what happened to the other 18.
 
-## Demo script (six minutes)
-1. Decision centre: filter a cohort and explain how sample size and mean model score change. Distinguish risk score from actual field incidence.
-2. Vehicle explorer: show a record and the model benchmark; explain permutation importance and perturbation limits.
-3. Roadmap: open an opportunity, inspect synthetic evidence and adjust reach/effort; state planning-period assumptions. Save and inspect audit.
-4. Release review: input 982/1000, explain why the illustrative gate holds; change the rollout scenario and show sensitivity. Never claim safety approval.
-5. Pilot workspace: show empty real-user metrics and describe how you would test time and evidence quality. If using dummy records, label them as test data.
-6. Explain architecture, deployment limitations and next decision based on pilot evidence.
+## My decision
 
-## Resume positioning (after running and understanding the project)
-Independent automotive AI product portfolio project, AutoPulse. Designed and implemented a decision-support prototype covering synthetic telemetry risk models, evidence-linked feature prioritization, release review and pilot outcome measurement. Built persistent FastAPI/SQLite workflows, role-based access and an interactive dashboard. Prepared reproducible pilot protocol and container configuration. Describe your actual contributions and AI assistance accurately; add measured commercial outcomes only after genuine validation. Do not claim founder/company employment, real customer traction or live deployment without evidence.
+I’d hold the rollout and check whether the failures cluster around one software version or vehicle group. I’d also want to know whether those cars recovered without a workshop visit. An aggregate percentage can hide a serious problem affecting a small group.
 
-## Interview questions to prepare
-- Why was the logistic model stronger on the simulated data? How would you validate on real time-ordered fleet data?
-- How did you avoid leakage, and how would you monitor calibration and drift?
-- Why use RICE and what does a confidence estimate mean?
-- What decision would you make if time improves but evidence quality declines?
-- Why SQLite first? When does isolation, concurrency or auditability justify moving to PostgreSQL?
-- How would you prioritize customer evidence retrieval versus an LLM copilot?
-- How would you separate software-release readiness from safety engineering approval?
+I made the review rule explicit in [the API](../server.py). It lets a team recommend a review when at least 99.5% of updates succeed and there are no known blockers. That threshold is an assumption for the exercise. A person still has to decide whether to proceed.
+
+| Simulated updates | Known blocker | Can the team recommend review? |
+| --- | --- | --- |
+| 982 of 1,000 | No | No. Investigate the 18 failures. |
+| 995 of 1,000 | Yes | No. Resolve the blocker first. |
+| 995 of 1,000 | No | Yes. Review the five failures before deciding. |
+
+## Where the model helps
+
+I’d use the model to pick which vehicle records to inspect first. Logistic regression had the highest ROC-AUC of the three classifiers on the simulated holdout set (0.772). I kept that score out of the release rule. It tells me how well the model ranked examples in this dataset. It can’t tell me how many vehicles will fail in a real fleet.
+
+## How I’d test the workflow
+
+I’d ask product and QA leads to review comparable cases with their usual tools and with AutoPulse, alternating which they use first. I’d record time to decision, missing evidence and missed blockers. If reviews got faster but people missed more blockers, I’d change the review screen before expanding the pilot.
+
+The telemetry and examples are simulated. The [pilot plan](VALIDATION_AND_GTM.md) describes research that still needs to happen.

@@ -47,5 +47,13 @@ with sync_playwright() as api:
             page.fill('#proof','')
             assert 'SQL →' in page.inner_text('#out')
     assert not errors, errors
+    open_demo("projects/fifteen-or-fifty/index.html")
+    assert "3 / 4" in page.inner_text("#result")
+    page.fill("#cutoff", "3000")
+    assert "4 / 4" in page.inner_text("#result")
+    page.select_option("#rule", "none")
+    assert "0 / 4" in page.inner_text("#result")
+    assert page.is_disabled("#cutoff")
+    assert not errors, errors
     browser.close()
     print('Portfolio checks passed')
