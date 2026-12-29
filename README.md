@@ -10,6 +10,7 @@ My work in automotive testing taught me to ask what a passing test actually prov
 
 | Study | My decision | How to check it |
 | --- | --- | --- |
+| [Mixcheck](projects/mixcheck/) | Would I expand a rollout if activation rose 20 points but fell in both groups? | Import signup counts, hold the mix steady and export a decision brief. |
 | [Fifteen or fifty?](projects/fifteen-or-fifty/) | Ask for confirmation when a quantity looks unusually expensive, even if the speech score is high. | Change the threshold from ₹5,000 to ₹3,000 and look at order G. |
 | [Before the fork](projects/before-the-fork/) | Save the exit instruction before the rider loses signal. | Let the instruction age, then close the suggested exit. |
 | [ClearTrace](projects/cleartrace/) | Show customers what the bank confirmed and keep conflicting payment records visible. | Replay a debit and compare a posting with a reversal. |

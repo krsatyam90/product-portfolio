@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Mixcheck | Activation review</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="analysis.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<header><strong><span aria-hidden="true">◩</span> Mixcheck</strong><span>Product analytics &nbsp; / &nbsp; Activation</span></header>
+<main>
+<div class="top"><div><small id="source">Example · Synthetic counts</small>
+<h1>What moved activation?</h1></div>
+<div class="actions"><button id="edit">Edit or import CSV</button><button class="primary" id="save">Export brief ↓</button></div></div>
+<section id="editor" hidden>
+<h2>Compare two signup cohorts</h2>
+<p>Use the same activation event and observation window for both groups. Count each eligible person once per cohort. Include only segments present in both.</p>
+<label for="file">Open a CSV locally</label> <input id="file" type="file" accept=".csv,text/csv">
+<label for="counts">Or edit the counts below</label>
+<textarea id="counts" rows="7" spellcheck="false" aria-describedby="format"></textarea>
+<p id="format">Plain UTF-8 CSV, no quotes or commas in labels. Up to 200 segments, 64 KB. Use aggregate counts only. Nothing is sent or saved.</p>
+<p id="error" role="alert"></p>
+<div class="actions"><button id="run" class="primary">Run comparison</button><button id="example">Load example</button><button id="cancel">Cancel</button></div>
+</section>
+<div id="report" aria-live="polite">
+<p id="context"></p>
+<section class="summary">
+<div><small>Observed change</small><strong id="delta"></strong><span id="observed"></span></div>
+<div><small>At the original mix</small><strong id="within"></strong><span id="fixed"></span></div>
+<div><small>From the mix shift</small><strong id="mix"></strong><span>With current activation rates</span></div>
+</section>
+<section class="note"><h2 id="headline" tabindex="-1"></h2><p id="reason"></p></section>
+<section class="panel">
+<div class="top"><h2>Segment breakdown</h2><div class="legend"><i></i> Before <i></i> After</div></div>
+<p>Bars show activation from 0 to 100%. Contribution shows how much each segment moved the rate at the original mix.</p>
+<div id="rows"></div>
+</section>
+<details><summary>How to read the numbers</summary>
+<p>Activation is the share of eligible users who completed the event. A change from 20% to 25% equals 5 percentage points (pp).</p>
+<p>First, multiply each new rate by that segment’s earlier share of users and add them up. Compare this figure with the original overall rate. The remaining difference to the actual new rate comes from the shift in shares, using new rates.</p>
+<p>The order matters. Using new shares instead would allocate the interaction differently. Values are rounded for display. Small samples can swing sharply. This comparison cannot tell you what caused a change.</p></details>
+</div>
+<footer>Runs in this browser · Refreshing clears your changes</footer>
+</main>
+</body></html>

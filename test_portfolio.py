@@ -1,6 +1,7 @@
 """Run with Python and Playwright from the repository root."""
 from pathlib import Path
 import os
+import runpy
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parent
@@ -57,3 +58,5 @@ with sync_playwright() as api:
     assert not errors, errors
     browser.close()
     print('Portfolio checks passed')
+
+runpy.run_path(str(ROOT / "projects" / "mixcheck" / "browser_test.py"))
