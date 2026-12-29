@@ -64,3 +64,9 @@ body>header{background:#07171a;border-bottom:1px solid #594628}
 .welcome:has(.transcript:not([hidden])) .intro{display:none}
 .welcome .transcript{margin:0;min-height:4.8em}
 @media(max-width:760px){.nav .navask{display:block}.nav .navlinks{width:auto}.welcome .transcript{min-height:6.4em}}
+
+.welcome .byline{gap:10px 16px}
+.welcome .byline button[aria-expanded]{border-bottom:1px dotted #edc481}
+.welcome button:focus-visible,.welcome a:focus-visible{outline:3px solid #ffdd94}
+@media(max-width:950px){.welcome .byline{max-width:54%}}
+@media(max-width:760px){.welcome .byline{max-width:100%}}

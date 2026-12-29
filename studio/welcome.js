@@ -16,7 +16,7 @@
   const rotate = (id, angle, x, y) => byId(id).setAttribute('transform', 'rotate('+angle+' '+x+' '+y+')');
   const move = (id, x, y) => byId(id).setAttribute('transform', 'translate('+x+' '+y+')');
   const stretch = (id, scale, y) => byId(id).setAttribute('transform','translate(0 '+y+') scale(1 '+scale+') translate(0 '+(-y)+')');
-  const start = performance.now();
+  let start = performance.now();
   let frame, entered = reduce.matches;
   function animate(now) {
     const still = reduce.matches;
@@ -46,28 +46,53 @@
     cancelAnimationFrame(frame);
     animate(performance.now());
   }
+  const read = document.createElement('button');
+  read.type = 'button';
+  read.textContent = 'Read welcome';
+  read.setAttribute('aria-controls', subtitle.id);
+  read.setAttribute('aria-expanded', 'false');
+  document.querySelector('.welcome .byline').append(read);
+  let reading = false;
+  function transcript(show) {
+    reading = show;
+    read.textContent = show ? 'Close transcript' : 'Read welcome';
+    read.setAttribute('aria-expanded', String(show));
+    subtitle.hidden = !show;
+    subtitle.textContent = show ? captions.map(row => row[1]).join(' ') : '';
+  }
+  read.onclick = () => {
+    player.pause();
+    transcript(!reading);
+  };
   function caption() {
+    if (reading) return;
     const line = captions.filter(([time]) => time <= player.currentTime).pop()[1];
     if (subtitle.textContent !== line) subtitle.textContent = line;
   }
   function state() {
     const label = player.ended ? '▶ Replay welcome' : player.paused ? '▶ Resume welcome' : 'Ⅱ Pause welcome';
     button.textContent = label;
+    if (reading && player.paused) return;
     subtitle.hidden = player.ended;
     caption();
     refresh();
   }
   function fallback() {
-    subtitle.hidden = false;
-    subtitle.textContent = captions.map(row => row[1]).join(' ');
-    button.textContent = 'Welcome transcript';
-    button.disabled = true;
+    transcript(true);
+    button.hidden = true;
   }
   player.addEventListener('timeupdate', caption);
   for (const event of ['playing','pause','ended']) player.addEventListener(event,state);
   button.onclick = () => {
     if (!player.paused) player.pause();
-    else player.play().catch(err => { if (err.name !== 'AbortError') fallback(); });
+    else {
+      transcript(false);
+      if (player.ended && !reduce.matches) {
+        start = performance.now();
+        entered = false;
+      }
+      player.play().catch(err => { if (err.name !== 'AbortError') fallback(); });
+    }
   };
   document.addEventListener('visibilitychange', () => { if (document.hidden) player.pause(); });
   reduce.addEventListener('change',refresh);
