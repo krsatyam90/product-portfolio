@@ -18,7 +18,10 @@ with sync_playwright() as api:
     page.emulate_media(reduced_motion='reduce')
     page.reload()
     assert page.locator('#greeting').evaluate('audio => audio.paused')
-    assert page.locator('#walker').get_attribute('transform') == 'translate(0 0)'
+    page.locator('#poses').wait_for(state='visible')
+    assert page.locator('#walker').evaluate("el => el.style.transform === 'translateX(0%)'")
+    assert page.locator('#poses').evaluate("el => el.naturalWidth === 2880 && el.naturalHeight === 3000")
+    assert page.locator('.workdesk').evaluate("el => el.naturalWidth > 0")
     for width in (360, 768, 1440):
         page.set_viewport_size({'width':width,'height':900})
         assert page.locator('.stage').evaluate('s => s.scrollWidth <= s.clientWidth')
@@ -40,7 +43,8 @@ with sync_playwright() as api:
     page.emulate_media(reduced_motion='no-preference')
     page.set_viewport_size({'width':390,'height':850})
     page.reload()
-    assert page.locator('#walker').get_attribute('transform') != 'translate(0 0)'
+    page.locator('#poses').wait_for(state='visible')
+    assert page.locator('#walker').evaluate("el => el.style.transform !== 'translateX(0%)'")
     assert not errors, errors
     before=page.inner_text('#evalResult')
     page.fill('#evTarget','100')

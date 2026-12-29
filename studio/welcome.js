@@ -13,39 +13,52 @@
   ];
   // Speech energy sampled every 50 ms. No microphone or audio permissions needed.
   const envelope = '0000011430012221012222111011001211111100101210000000000000021101100000000000000000000002641200220000000000000000000000222101121122200010000000111000110010000021000000000000001210011001100012100002100133200000000000000000033002112000021001011110100000000001220011110012121111111000000121112211122210011000011100011100111110000000000000000000';
-  const rotate = (id, angle, x, y) => byId(id).setAttribute('transform', 'rotate('+angle+' '+x+' '+y+')');
-  const move = (id, x, y) => byId(id).setAttribute('transform', 'translate('+x+' '+y+')');
-  const stretch = (id, scale, y) => byId(id).setAttribute('transform','translate(0 '+y+') scale(1 '+scale+') translate(0 '+(-y)+')');
-  let start = performance.now();
-  let frame, entered = reduce.matches;
+  const walker = byId('walker');
+  const sheet = byId('poses');
+  const stillPose = byId('portrait');
+  let frame, start, entered = reduce.matches, ready = false;
+  let last = -1;
+  function pose(index) {
+    if (index === last) return;
+    sheet.style.transform = 'translate('+ (-(index%8)*12.5) +'%, '+ (-Math.floor(index/8)*20) +'%)';
+    last = index;
+  }
   function animate(now) {
+    if (!ready) return;
+    if (start === undefined) start = now;
+    const elapsed = Math.max(0,(now-start)/1000);
     const still = reduce.matches;
-    const elapsed = (now-start)/1000;
-    if (elapsed >= 3.6 || still) entered = true;
-    const walk = entered ? 0 : Math.max(0, Math.min(1,(2.5-elapsed)*2));
-    const phase = Math.min(2.5,elapsed)*Math.PI*2;
-    const swing = Math.sin(phase)*walk;
-    const playing = !player.paused && !player.ended;
+    if (elapsed >= 3.2 || still) entered = true;
+    const talk = !player.paused && !player.ended && !still;
     const t = player.currentTime;
-    const talk = playing && !still;
-    const wave = entered ? 0 : Math.max(0, Math.min(1,(elapsed-2)*4,(3.6-elapsed)*3));
-    move('walker', entered ? 0 : Math.max(0,2.5-elapsed)*138, -5*Math.abs(swing));
-    rotate('legA',17*swing,124,280);
-    rotate('legB',-17*swing,176,280);
-    rotate('shinA',-23*Math.max(0,Math.cos(phase))*walk,123,381);
-    rotate('shinB',-23*Math.max(0,-Math.cos(phase))*walk,177,381);
-    rotate('armA',-13*swing,98,158);
-    rotate('armB',13*swing-32*wave,200,158);
-    rotate('foreB',wave*(-110+13*Math.sin(15*elapsed)),223,232);
-    rotate('face',talk ? 2*Math.sin(t*2.7) : 3*wave,150,134);
-    stretch('eyes',talk && t%3.3 < .12 ? .12 : 1,80);
-    stretch('smile',talk ? .48 + Number(envelope[Math.floor(t*20)]||0)*.24 : 1,112);
+    let index = 35;
+    if (!entered) {
+      const step = Math.floor(elapsed*16);
+      if (step < 32) index = step % 16;
+      else if (step < 38) index = step-16;
+      else index = Math.min(34,22+Math.floor((elapsed-2.375)*15));
+    } else if (talk) {
+      const volume = Number(envelope[Math.floor(t*20)] || 0);
+      index = t%3.3 < .115 ? 39 : volume === 0 ? 36 : volume === 1 ? 35 : volume === 2 ? 37 : 38;
+    }
+    pose(index);
+    const offset = entered ? 0 : Math.max(0, 1-elapsed/2.34)*141;
+    walker.style.transform = 'translateX('+offset+'%)';
     if (!entered || talk) frame = requestAnimationFrame(animate);
   }
   function refresh() {
     cancelAnimationFrame(frame);
     animate(performance.now());
   }
+  function showGuide() {
+    if (ready || !sheet.naturalWidth) return;
+    ready = true;
+    refresh();
+    sheet.hidden = false;
+    stillPose.hidden = true;
+  }
+  sheet.addEventListener('load',showGuide);
+  if (sheet.complete) showGuide();
   const read = document.createElement('button');
   read.type = 'button';
   read.textContent = 'Read welcome';

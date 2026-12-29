@@ -83,7 +83,7 @@ Each simulation lets you change two assumptions and inspect the individual recor
 
 ## Run the portfolio
 
-Choose **Play welcome** for a 17-second narrated introduction or **Read welcome** for the text. Replay repeats the entrance. The illustrated guide stays still when reduced motion is enabled. Keep the `studio` folder alongside `index.html` for the artwork, motion and audio.
+Choose **Play welcome** for a 17-second narrated introduction or **Read welcome** for the text. Replay repeats the entrance. The guide uses 40 poses rendered in Blender. The guide stays still when reduced motion is enabled. Keep the `studio` folder alongside `index.html` for the artwork, motion and audio.
 
 Download the repository as a ZIP, extract it and open [index.html](index.html) in a browser. Keep the projects folder beside it for the interactive studies and ClearTrace links. The résumé and keyword-based portfolio assistant work offline. External links require internet access. AutoPulse and FX Atlas have separate setup guides.
 
