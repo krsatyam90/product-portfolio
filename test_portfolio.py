@@ -15,6 +15,28 @@ with sync_playwright() as api:
         page.goto((ROOT/path).as_uri())
         assert not errors, errors
     open_demo('index.html')
+    page.emulate_media(reduced_motion='reduce')
+    page.reload()
+    assert page.locator('#greeting').evaluate('audio => audio.paused')
+    assert page.locator('#walker').get_attribute('transform') == 'translate(0 0)'
+    for width in (360, 768, 1440):
+        page.set_viewport_size({'width':width,'height':900})
+        assert page.locator('.stage').evaluate('s => s.scrollWidth <= s.clientWidth')
+        assert page.locator('#guide').is_visible()
+        assert page.locator('#listen').is_visible()
+    page.click('#listen')
+    page.get_by_text('Pause welcome', exact=False).first.wait_for()
+    assert 'Satyam' in page.inner_text('#spoken')
+    page.click('#listen')
+    assert page.locator('#greeting').evaluate('audio => audio.paused')
+    page.click('#listen')
+    page.locator('#greeting').evaluate('audio => audio.currentTime=audio.duration-0.2')
+    page.get_by_text('Replay welcome', exact=False).first.wait_for()
+    page.emulate_media(reduced_motion='no-preference')
+    page.set_viewport_size({'width':390,'height':850})
+    page.reload()
+    assert page.locator('#walker').get_attribute('transform') != 'translate(0 0)'
+    assert not errors, errors
     before=page.inner_text('#evalResult')
     page.fill('#evTarget','100')
     page.fill('#evRisk','0')
