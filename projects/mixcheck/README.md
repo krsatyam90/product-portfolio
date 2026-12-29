@@ -38,4 +38,4 @@ Use mutually exclusive segments with users in both periods. The tool rejects mis
 
 ## Verification
 
-From this directory, run `node --test analysis.test.js` with Node 20 or newer. For the browser checks, install Python Playwright and Chromium, then run `python browser_test.py`. The tests cover narrow and wide screens, CSV import, invalid input, export and refresh.
+From this directory, run `node --test test.cjs` with Node 20 or newer. For the browser checks, install Python Playwright and Chromium, then run `python browser_test.py`. The tests cover narrow and wide screens, CSV import, invalid input, export and refresh.

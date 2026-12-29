@@ -3,7 +3,7 @@
 const sample = header + '\nInvited teammates,200,160,700,525\nSelf-serve signups,800,240,300,75';
 const get = id => document.getElementById(id);
 const put = (id, value) => { get(id).textContent = value; };
-const pct = n => (n * 100).toFixed(2).replace(/\.?0+$/, '') + '%';
+const pct = n => n > 0 && n < 0.00005 ? '<0.005%' : n < 1 && n > 0.99995 ? '>99.995%' : (n * 100).toFixed(2).replace(/\.?0+$/, '') + '%';
 const pp = n => Math.abs(n) < 1e-12 ? '0 pp' :
   (n > 0 ? '+' : '−') + (Math.abs(n) < 0.00005 ? '<0.005' : pct(Math.abs(n)).slice(0,-1)) + ' pp';
 const count = n => n.toLocaleString('en-US');
@@ -64,7 +64,9 @@ function render(csv) {
       const track = add(bar, 'div', '', 'track');
       add(track, 'div', '').style.width = rate * 100 + '%';
       const value = count(active) + '/' + count(total) + ' · ' + pct(rate);
-      add(bar, 'span', value).setAttribute('aria-label', period + ' ' + value);
+      const caption = add(bar, "span", "");
+      add(caption, "span", period + " ", "reader");
+      caption.append(value);
       notes.push(period + ': ' + value);
     }
     const contribution = add(item, 'div', '', 'effect');

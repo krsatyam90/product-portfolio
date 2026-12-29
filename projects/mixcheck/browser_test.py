@@ -1,7 +1,7 @@
 """Run with Python, Playwright and Chromium installed."""
 import os
 from pathlib import Path
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import sync_playwright, expect
 
 with sync_playwright() as playwright:
     browser = playwright.chromium.launch(executable_path=os.getenv("CHROMIUM_PATH"))
@@ -24,13 +24,18 @@ with sync_playwright() as playwright:
         page.click("#edit")
         csv = page.input_value("#counts").splitlines()[0] + "\nOrganic,20,4,40,20"
         page.set_input_files("#file", {"name":"data.csv","mimeType":"text/csv","buffer":csv.encode()})
-        page.wait_for_function("document.querySelector('#counts').value.includes('Organic')")
+        expect(page.locator("#counts")).to_have_value(csv)
         page.click("#run")
         assert page.inner_text("#within") == "+30 pp"
         assert page.inner_text("#mix") == "0 pp"
         with page.expect_download() as download:
             page.click("#save")
         assert csv in download.value.path().read_text(encoding="utf-8")
+        page.click("#edit")
+        page.click("#example")
+        page.fill("#counts", page.input_value("#counts").replace("300,75", "300,90"))
+        page.click("#run")
+        assert page.inner_text("#within") == "−1 pp"
         page.reload()
         assert page.inner_text("#delta") == "+20 pp"
         assert not errors, errors
