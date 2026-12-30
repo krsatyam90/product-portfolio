@@ -24,7 +24,7 @@ section{overflow:auto;overflow-wrap:anywhere}strong{color:#a1392a}
 <details open><summary>Paired cases · JSON</summary>
 <p>Use one unique ID per case. A true value means the version passed. Mark high-impact cases as critical. Enter candidate latency in milliseconds. Data stays in this tab.</p>
 <textarea id="data" rows="7" aria-label="Evaluation cases"></textarea></details>
-<div><button type="submit">Check release</button><button type="button" id="reset">Load sample</button><button type="button" id="save" disabled>Export JSON ↓</button></div>
+<div><button type="submit">Check release</button><button type="button" id="restoreSample">Load sample</button><button type="button" id="save" disabled>Export JSON ↓</button></div>
 </form><strong id="error" role="alert"></strong>
 <section id="report" aria-live="polite" hidden></section>
 <p>A hold requires review. Passing these checks does not deploy a model or establish statistical significance.</p>
@@ -66,7 +66,7 @@ function run(){
 }
 get('review').oninput=clearReport;
 get('review').onsubmit=e=>{e.preventDefault();run()};
-get('reset').onclick=()=>{get('review').reset();get('data').value=JSON.stringify(sample,null,2);run()};
+get("restoreSample").onclick=()=>{get('review').reset();get('data').value=JSON.stringify(sample,null,2);run()};
 get('save').onclick=()=>{
   const link=document.createElement('a');
   link.href=URL.createObjectURL(new Blob([JSON.stringify(result,null,2)],{type:'application/json'}));
@@ -74,5 +74,5 @@ get('save').onclick=()=>{
   link.click();
   setTimeout(()=>URL.revokeObjectURL(link.href),30000);
 };
-get('reset').click();
+get("restoreSample").click();
 </script></body></html>

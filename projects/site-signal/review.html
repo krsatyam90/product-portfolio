@@ -10,7 +10,7 @@ div{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:12px}
 </style>
 <a href="index.html">← Walkthrough</a><h1>Site Signal</h1><p>Pool labelled counts by site and flag sites below the review threshold. Always review the denominator. This descriptive comparison is unsuitable for clinical decisions.</p>
 <form id="form"><label>Records · edit the sample or paste JSON<textarea rows="10" id="rows" spellcheck="false"></textarea></label>
-<div><label>Accuracy floor (%) <input id="opt" type="number" value="85" min="0" max="100" required></label><button>Run review</button><button type="button" id="reset">Restore sample</button><button type="button" id="save">Export JSON</button></div></form>
+<div><label>Accuracy floor (%) <input id="opt" type="number" value="85" min="0" max="100" required></label><button>Run review</button><button type="button" id="restoreSample">Restore sample</button><button type="button" id="save">Export JSON</button></div></form>
 <p>Data stays in this tab. Refresh to clear edits.</p><pre id="result" aria-live="polite"></pre>
 <script src="analyze.js"></script><script>
 const el = id=>document.getElementById(id);
@@ -28,7 +28,7 @@ function render(){
 }
 el('form').oninput=invalidate;
 el('form').onsubmit=event=>{event.preventDefault();render()};
-el('reset').onclick=()=>{
+el("restoreSample").onclick=()=>{
   el('form').reset();
   el('rows').value=JSON.stringify(sample,null,2);
   render();
@@ -40,5 +40,5 @@ el('save').onclick=()=>{
   link.click();
   setTimeout(()=>URL.revokeObjectURL(link.href),30000);
 };
-el('reset').click();
+el("restoreSample").click();
 </script></html>
