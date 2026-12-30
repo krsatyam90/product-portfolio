@@ -13,3 +13,13 @@ for(let b=controls[1][1];b<=controls[1][2];b++){
  count++
 }
 console.log('cell-watch',count,'scenarios checked')
+
+{
+ const assert=require('node:assert/strict');
+ const {review,sample}=require('./analyze.js');
+ const result=review(sample);
+ assert.equal(result[0].status, "isolated low reading"); assert.equal(result[1].status,"insufficient data");
+ assert.throws(()=>review([]));
+ assert.throws(()=>review([{}]));
+ assert.throws(()=>review(sample,-1));
+}

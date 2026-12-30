@@ -1,5 +1,19 @@
 # Cell Watch
 
+Group measurements by pack and compare the median of its three most recent days with a capacity threshold. Use integer day numbers in chronological order. This is a data review exercise, not a battery safety assessment.
+
+Open [review.html](review.html) from the extracted repository to edit records and export results. Use [example.json](example.json) for the input format. The sample is fictional.
+
+For batch processing, use Node.js 20 or later.
+
+```sh
+node analyze.js example.json > report.json
+node test.cjs
+```
+
+The optional second argument sets capacity floor (%) (0 to 100, default 80).
+
+
 ## Does one low reading justify a workshop visit?
 
 A fleet manager sees one unusually low capacity estimate after a cold week. Reserving a service bay for every dip can displace vehicles with persistent changes.

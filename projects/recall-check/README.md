@@ -1,5 +1,19 @@
 # Recall Check
 
+Compare two ways to allocate practice seats. Pick the lowest quiz or completion scores first. Only use the later exercise to check how many selected learners scored below 70%. Use anonymous IDs.
+
+Open [review.html](review.html) from the extracted repository to edit records and export results. Use [example.json](example.json) for the input format. The sample is fictional.
+
+For batch processing, use Node.js 20 or later.
+
+```sh
+node analyze.js example.json > report.json
+node test.cjs
+```
+
+The optional second argument sets seats (1 to 5000, default 1).
+
+
 ## Who still needs practice after finishing a lesson?
 
 A learner finishes a module and struggles a week later. A tutor has enough time for three check-ins. What should decide who gets one?

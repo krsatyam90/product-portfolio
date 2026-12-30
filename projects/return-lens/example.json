@@ -1,0 +1,14 @@
+[
+  {
+    "id": "Coat",
+    "units": 900,
+    "fitReturns": 99,
+    "plannedUnits": 1000
+  },
+  {
+    "id": "Boots",
+    "units": 20,
+    "fitReturns": 8,
+    "plannedUnits": 40
+  }
+]

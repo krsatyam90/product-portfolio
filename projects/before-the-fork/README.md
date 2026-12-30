@@ -1,4 +1,6 @@
 # Before the Fork
+ 
+Open `index.html` to save a personal exit note on this device or try the separate simulated journey. For persistent local storage, run `python -m http.server 8080 --bind 127.0.0.1` and open http://127.0.0.1:8080. The personal note expires after ten minutes.
 **Can Google Maps help me choose the right metro exit when I lose signal?**
 
 Kumar Satyam Tanti · Bengaluru · Independent product case study
@@ -29,7 +31,7 @@ In the demo, the arrow disappears after ten minutes. That’s a guess. If I’m 
 
 I’d like to find out whether riders understand that trade-off. Here’s a quick way to try it yourself.
 
-1. [Download the portfolio ZIP](https://github.com/krsatyam90/product-portfolio/archive/refs/heads/main.zip), extract it and open `projects/before-the-fork/index.html` in a browser.
+1. [Download Before the Fork](https://github.com/krsatyam90/before-the-fork/archive/refs/heads/main.zip), extract it and open `index.html` in a browser.
 2. Move the slider from 3 to 11 minutes. Would you still want to see the old exit number?
 3. Reset and select **I need a step-free route**. The demo asks you to check with staff because it has no information about whether the lift is working.
 
@@ -74,4 +76,4 @@ The part I’d enjoy exploring next is how to find outdated station information.
 
 </details>
 
-[Back to my portfolio](../../README.md)
+[Back to my portfolio](https://github.com/krsatyam90/product-portfolio)

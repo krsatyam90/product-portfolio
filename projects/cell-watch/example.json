@@ -1,0 +1,22 @@
+[
+  {
+    "pack": "A",
+    "day": 2,
+    "capacity": 91
+  },
+  {
+    "pack": "A",
+    "day": 3,
+    "capacity": 71
+  },
+  {
+    "pack": "A",
+    "day": 1,
+    "capacity": 93
+  },
+  {
+    "pack": "B",
+    "day": 1,
+    "capacity": 88
+  }
+]

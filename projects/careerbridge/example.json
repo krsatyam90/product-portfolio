@@ -1,0 +1,26 @@
+[
+  {
+    "id": "SQL",
+    "hours": 6,
+    "priority": 9,
+    "evidence": ""
+  },
+  {
+    "id": "Interview",
+    "hours": 4,
+    "priority": 6,
+    "evidence": ""
+  },
+  {
+    "id": "Pricing",
+    "hours": 4,
+    "priority": 5,
+    "evidence": ""
+  },
+  {
+    "id": "Python",
+    "hours": 1,
+    "priority": 9,
+    "evidence": "Notebook"
+  }
+]

@@ -13,3 +13,13 @@ for(let b=controls[1][1];b<=controls[1][2];b++){
  count++
 }
 console.log('site-signal',count,'scenarios checked')
+
+{
+ const assert=require('node:assert/strict');
+ const {review,sample}=require('./analyze.js');
+ const result=review(sample);
+ assert.equal(result.results[0].site,"West"); assert.equal(result.results[1].accuracy,94);
+ assert.throws(()=>review([]));
+ assert.throws(()=>review([{}]));
+ assert.throws(()=>review(sample,-1));
+}

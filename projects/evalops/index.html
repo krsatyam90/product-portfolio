@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EvalOps | Release review</title>
+<style>
+*{box-sizing:border-box}body{font:16px/1.6 system-ui;background:#f4f3ed;color:#193530;margin:0}
+main{max-width:1060px;margin:auto;padding:4vw}h1{font:clamp(34px,5vw,60px) Georgia;margin:12px 0}
+header{border-bottom:1px solid #bbc5be;padding:12px 0;color:#30554d}
+section,details{background:white;border:1px solid #d2dad4;border-radius:12px;padding:20px;margin:16px 0}
+input,textarea,button{font:inherit;border:1px solid #839993;background:white;border-radius:6px;padding:9px}
+input{width:110px;margin:6px}button{cursor:pointer}button[type=submit]{background:#174c42;color:white}
+button:disabled{opacity:.5}textarea{width:100%;font:14px/1.6 monospace}
+section{background:#123e38;color:white}h2{margin:0;font:34px Georgia;color:#ffdd98}
+div{display:flex;gap:12px;align-items:center;flex-wrap:wrap}summary{cursor:pointer}
+table{width:100%;text-align:left;border-collapse:collapse}th,td{border-bottom:1px solid #ffffff33;padding:8px 2px}
+section{overflow:auto;overflow-wrap:anywhere}strong{color:#a1392a}
+</style></head><body><main>
+<header>EvalOps &nbsp; / &nbsp; Model release review</header>
+<h1>What broke in this release?</h1>
+<p>Compare two versions on the same reviewed cases. The sample improves the overall score and still misses a critical access check.</p>
+<form id="review">
+<div><label>Minimum pass rate (%) <input id="rate" type="number" value="75" required min="0" max="100" step="any"></label>
+<label>p95 limit (ms) <input id="limit" type="number" value="1000" required min="1"></label></div>
+<details open><summary>Paired cases · JSON</summary>
+<p>Use one unique ID per case. A true value means the version passed. Mark high-impact cases as critical. Enter candidate latency in milliseconds. Data stays in this tab.</p>
+<textarea id="data" rows="7" aria-label="Evaluation cases"></textarea></details>
+<div><button type="submit">Check release</button><button type="button" id="reset">Load sample</button><button type="button" id="save" disabled>Export JSON ↓</button></div>
+</form><strong id="error" role="alert"></strong>
+<section id="report" aria-live="polite" hidden></section>
+<p>A hold requires review. Passing these checks does not deploy a model or establish statistical significance.</p>
+</main>
+<script src="evaluate.js"></script>
+<script>
+const get = id => document.getElementById(id);
+let result;
+function add(parent,tag,text){
+  const el=document.createElement(tag);
+  el.textContent=text;
+  parent.append(el);
+  return el;
+}
+function clearReport(){
+  get('report').hidden=true;
+  get('save').disabled=true;
+  get('error').textContent='';
+}
+function run(){
+  clearReport();
+  try {
+    result=evaluate(JSON.parse(get('data').value),get('rate').valueAsNumber,get('limit').valueAsNumber);
+    const view=get('report');
+    view.replaceChildren();
+    add(view,'h2',result.decision);
+    add(view,'p',result.before+' → '+result.after+' passes out of '+result.total+' · p95 '+result.p95+' ms');
+    for (const reason of result.reasons) add(view,'p',reason);
+    const table=add(view,'table','');
+    const titles=add(table,'tr','');
+    for(const name of ['Task','Cases','Before','After']) add(titles,'th',name);
+    for(const group of result.tasks){
+      const tr=add(table,'tr','');
+      for(const v of [group.task,group.cases,group.before,group.after]) add(tr,'td',v);
+    }
+    view.hidden=false;
+    get('save').disabled=false;
+  }catch(err){ get('error').textContent=err.message; }
+}
+get('review').oninput=clearReport;
+get('review').onsubmit=e=>{e.preventDefault();run()};
+get('reset').onclick=()=>{get('review').reset();get('data').value=JSON.stringify(sample,null,2);run()};
+get('save').onclick=()=>{
+  const link=document.createElement('a');
+  link.href=URL.createObjectURL(new Blob([JSON.stringify(result,null,2)],{type:'application/json'}));
+  link.download='release-review.json';
+  link.click();
+  setTimeout(()=>URL.revokeObjectURL(link.href),30000);
+};
+get('reset').click();
+</script></body></html>

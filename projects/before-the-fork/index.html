@@ -20,7 +20,10 @@
 <svg viewBox="0 0 300 125" role="img" aria-label="Illustrative station fork"><path d="M150 118V80L60 25M150 80L240 25" fill="none" stroke="#82968d" stroke-width="8"/><path id="trail" fill="none" stroke="#e1ef89" stroke-width="8"/><g fill="white" font-size="16" text-anchor="middle"><text x="55" y="17">A</text><text x="245" y="17">B</text></g><circle cx="150" cy="115" r="8" fill="#ff885e"/></svg>
 <small id="stamp"></small></div><p id="why"></p>
 <small>Always follow station signs and staff instructions. This fictional layout is for testing only.</small></article></section>
-<footer>PRODUCT TEST 01 &nbsp; / &nbsp; NO LOCATION, NETWORK OR ACCOUNT REQUIRED</footer></main>
+<footer>PRODUCT TEST 01 &nbsp; / &nbsp; NO LOCATION, NETWORK OR ACCOUNT REQUIRED</footer><section><h2>Save your own exit note</h2>
+<p>Enter a landmark from the station signs. This personal reminder expires after ten minutes and stays on this device. It has no live station or accessibility information.</p>
+<form id="trip"><label>Exit and landmark <input maxlength="90" name="landmark" required placeholder="Exit B, library side"></label> <button>Save note</button></form>
+<p id="trip-note"></p><button id="clear-note">Clear saved note</button><p id="storage"></p></section></main>
 <script>
 const el=id=>document.getElementById(id),checked=id=>el(id).checked;
 function render(){
@@ -41,4 +44,4 @@ function render(){
 }
 document.oninput=render;el('sync').onclick=()=>{el('age').value=0;render()};
 el('reset').onclick=()=>{document.querySelectorAll('input[type=checkbox]').forEach(x=>x.checked=x.id==='offline');el('age').value=3;render()};render();
-</script></html>
+</script><script src="trip.js"></script></html>

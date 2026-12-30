@@ -34,3 +34,9 @@ elements.sync.onclick();
 assert.equal(elements.age.value,0);
 assert.equal(elements.gate.textContent,'Exit B');
 console.log('Passed 32 states plus reset and refresh.');
+
+const note = require('./trip.js');
+const trip = {label:'Library', savedAt:1};
+assert.match(note(trip,600000),/Library/);
+assert.doesNotMatch(note(trip,600001),/Library/);
+assert.doesNotMatch(note(trip,0),/Library/);

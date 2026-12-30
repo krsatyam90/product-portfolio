@@ -1,5 +1,19 @@
 # Dispute Desk
 
+Assign cases in deadline order to the first available reviewer. Times are minutes from now. All reviewers start free. The output estimates late work without modifying a queue.
+
+Open [review.html](review.html) from the extracted repository to edit records and export results. Use [example.json](example.json) for the input format. The sample is fictional.
+
+For batch processing, use Node.js 20 or later.
+
+```sh
+node analyze.js example.json > report.json
+node test.cjs
+```
+
+The optional second argument sets reviewers (1 to 100, default 2).
+
+
 ## Which dispute should get the next review slot?
 
 A customer has supplied a bank reference twice. The oldest ticket is easy to find. The ticket that will miss its review window is harder to spot.

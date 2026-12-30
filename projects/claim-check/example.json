@@ -1,0 +1,23 @@
+[
+  {
+    "id": "A",
+    "claim": "7 days",
+    "source": "7 days",
+    "ageDays": 3,
+    "score": 88
+  },
+  {
+    "id": "B",
+    "claim": "21 days",
+    "source": "7 days",
+    "ageDays": 5,
+    "score": 99
+  },
+  {
+    "id": "C",
+    "claim": "5 GB",
+    "source": "",
+    "ageDays": 80,
+    "score": 66
+  }
+]

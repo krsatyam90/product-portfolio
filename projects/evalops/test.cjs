@@ -1,0 +1,17 @@
+const {evaluate,sample}=require('./evaluate.js');
+const assert=require('node:assert/strict');
+const result=evaluate(sample);
+assert.equal(result.after,3);
+assert.equal(result.before,2);
+assert.equal(result.decision,'Hold');
+assert.deepEqual(result.regressions,['access-2']);
+assert.equal(result.p95,820);
+const fixed=sample.map(row=>({...row,candidate:true}));
+assert.equal(evaluate(fixed,100,820).reasons.length,0);
+assert.equal(evaluate(fixed,100,819).decision,'Hold');
+assert.throws(()=>evaluate([]));
+assert.throws(()=>evaluate([...sample,sample[0]]),/Duplicate/);
+assert.throws(()=>evaluate([{...sample[0],candidate:'true'}]));
+assert.throws(()=>evaluate(fixed,101));
+assert.equal(evaluate([{...sample[0],candidate:false}],0).reasons[0],'Fewer passes for refund');
+assert.equal(evaluate(Array.from({length:20},(_,i)=>({...sample[0],id:String(i),latencyMs:i+1}))).p95,19);

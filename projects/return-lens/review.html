@@ -1,0 +1,44 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Return Lens | Data review</title>
+<style>
+body{max-width:940px;margin:4vh auto;padding:0 5%;font:16px/1.6 system-ui;background:#faf8f2;color:#14323b}
+a{color:#126054}h1{font:44px Georgia;margin:14px 0}button,input,textarea{font:inherit;padding:10px;border:1px solid #809b94;border-radius:6px;max-width:100%;box-sizing:border-box}
+button{cursor:pointer;background:#154b47;color:white}button:disabled{opacity:.55}textarea,pre{font:15px/1.5 monospace;width:100%;tab-size:2}
+pre{box-sizing:border-box;background:#122c32;color:#f2e3b8;padding:18px;overflow:auto;border-radius:8px}
+div{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:12px}
+</style>
+<a href="index.html">← Walkthrough</a><h1>Return Lens</h1><p>Rank products by expected fit returns at the planned sales volume. Weight controls how many additional units at a ten percent prior return rate are included. Set it to zero for the raw rate.</p>
+<form id="form"><label>Records · edit the sample or paste JSON<textarea rows="10" id="rows" spellcheck="false"></textarea></label>
+<div><label>Prior units <input id="opt" type="number" value="100" min="0" max="100000" required></label><button>Run review</button><button type="button" id="reset">Restore sample</button><button type="button" id="save">Export JSON</button></div></form>
+<p>Data stays in this tab. Refresh to clear edits.</p><pre id="result" aria-live="polite"></pre>
+<script src="analyze.js"></script><script>
+const el = id=>document.getElementById(id);
+function invalidate(){
+  el('save').disabled=true;
+  el('result').textContent='Run review to update the results.';
+}
+function render(){
+  invalidate();
+  try {
+    const output=review(JSON.parse(el('rows').value),el('opt')?.valueAsNumber);
+    el('result').textContent=JSON.stringify(output,null,2);
+    el('save').disabled=false;
+  }catch(err){el('result').textContent=err.message;}
+}
+el('form').oninput=invalidate;
+el('form').onsubmit=event=>{event.preventDefault();render()};
+el('reset').onclick=()=>{
+  el('form').reset();
+  el('rows').value=JSON.stringify(sample,null,2);
+  render();
+};
+el('save').onclick=()=>{
+  const link=document.createElement('a');
+  link.download='return-lens-report.json';
+  link.href=URL.createObjectURL(new Blob([el('result').textContent],{type:'application/json'}));
+  link.click();
+  setTimeout(()=>URL.revokeObjectURL(link.href),30000);
+};
+el('reset').click();
+</script></html>

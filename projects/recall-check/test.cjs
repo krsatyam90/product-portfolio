@@ -13,3 +13,13 @@ for(let b=controls[1][1];b<=controls[1][2];b++){
  count++
 }
 console.log('recall-check',count,'scenarios checked')
+
+{
+ const assert=require('node:assert/strict');
+ const {review,sample}=require('./analyze.js');
+ const result=review(sample);
+ assert.equal(result.byQuiz.laterBelow70,1); assert.equal(result.byCompletion.laterBelow70,0);
+ assert.throws(()=>review([]));
+ assert.throws(()=>review([{}]));
+ assert.throws(()=>review(sample,-1));
+}

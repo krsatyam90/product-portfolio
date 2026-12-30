@@ -1,5 +1,19 @@
 # Claim Check
 
+Check short answer values against quoted values with a minimum retrieval score of 80 out of 100. Exact text matching cannot judge meaning or verify the underlying source.
+
+Open [review.html](review.html) from the extracted repository to edit records and export results. Use [example.json](example.json) for the input format. The sample is fictional.
+
+For batch processing, use Node.js 20 or later.
+
+```sh
+node analyze.js example.json > report.json
+node test.cjs
+```
+
+The optional second argument sets maximum age (days) (0 to 3650, default 30).
+
+
 ## Can a cited answer still be wrong?
 
 A support answer links to a refund policy but quotes the wrong number of days. A citation-only check accepts it. A reviewer needs to see the discrepancy.

@@ -13,3 +13,13 @@ for(let b=controls[1][1];b<=controls[1][2];b++){
  count++
 }
 console.log('claim-check',count,'scenarios checked')
+
+{
+ const assert=require('node:assert/strict');
+ const {review,sample}=require('./analyze.js');
+ const result=review(sample);
+ assert.equal(result.needsReview,2); assert.equal(result.decisions[2].reasons.length,3);
+ assert.throws(()=>review([]));
+ assert.throws(()=>review([{}]));
+ assert.throws(()=>review(sample,-1));
+}

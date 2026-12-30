@@ -87,6 +87,26 @@ with sync_playwright() as api:
     assert "0 / 4" in page.inner_text("#result")
     assert page.is_disabled("#cutoff")
     assert not errors, errors
+    open_demo('projects/evalops/index.html')
+    assert "Hold" in page.inner_text("#report")
+    page.fill("#data", "[]")
+    page.click("button[type=submit]")
+    assert page.is_disabled("#save")
+    assert page.inner_text("#error")
+    for project in ["careerbridge","cell-watch","claim-check","dispute-desk","firsttask","recall-check","return-lens","site-signal","voice-map"]:
+        open_demo(f'projects/{project}/review.html')
+        assert page.is_enabled('#save')
+        expected = page.inner_text('#result')
+        assert expected.startswith(('[', '{'))
+        page.fill('#rows','[]')
+        page.click('button:text("Run review")')
+        assert page.is_disabled('#save')
+        page.click('#reset')
+        assert page.inner_text('#result') == expected
+        with page.expect_download() as download:
+            page.click('#save')
+        assert download.value.path().read_text(encoding="utf-8") == expected
+    assert not errors, errors
     browser.close()
     print('Portfolio checks passed')
 

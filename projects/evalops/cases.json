@@ -1,0 +1,34 @@
+[
+  {
+    "id": "refund-1",
+    "task": "refund",
+    "baseline": true,
+    "candidate": true,
+    "critical": false,
+    "latencyMs": 430
+  },
+  {
+    "id": "refund-2",
+    "task": "refund",
+    "baseline": false,
+    "candidate": true,
+    "critical": false,
+    "latencyMs": 510
+  },
+  {
+    "id": "access-1",
+    "task": "access",
+    "baseline": false,
+    "candidate": true,
+    "critical": false,
+    "latencyMs": 640
+  },
+  {
+    "id": "access-2",
+    "task": "access",
+    "baseline": true,
+    "candidate": false,
+    "critical": true,
+    "latencyMs": 820
+  }
+]

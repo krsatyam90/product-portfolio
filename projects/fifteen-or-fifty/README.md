@@ -1,4 +1,6 @@
 # Fifteen or fifty?
+ 
+Run `python review.py orders.csv --cutoff 3200` to audit a labelled order export. Redirect stdout to save JSON. Each row includes the confirmation decision, any missed error and the unflagged value gap in whole rupees. The spoken quantity is used only for scoring.
 
 **Kumar Satyam Tanti** · AI product case study · 5 min read
 
@@ -84,4 +86,4 @@ Open [index.html](index.html) from the extracted repository and move the slider 
 
 Run `python3 replay.py` from this folder. It uses only the Python standard library. Each output row lists prompted IDs, flagged errors, missed errors and the remaining rupee gap. Try changing order G’s price from ₹400 to ₹374 and rerun. The original regression checks should fail. Can you explain which cutoff now misses G?
 
-[Back to the portfolio](../../README.md)
+[Back to the portfolio](https://github.com/krsatyam90/product-portfolio)

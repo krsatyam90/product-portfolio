@@ -13,3 +13,13 @@ for(let b=controls[1][1];b<=controls[1][2];b++){
  count++
 }
 console.log('voice-map',count,'scenarios checked')
+
+{
+ const assert=require('node:assert/strict');
+ const {review,sample}=require('./analyze.js');
+ const result=review(sample);
+ assert.equal(result.distinctAccounts,3); assert.equal(result.plan[0].messages,3);
+ assert.throws(()=>review([]));
+ assert.throws(()=>review([{}]));
+ assert.throws(()=>review(sample,-1));
+}

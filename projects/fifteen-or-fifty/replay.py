@@ -18,10 +18,10 @@ orders = [
 ]
 
 
-def replay(policy, cutoff=5000):
+def replay(policy, cutoff=5000, rows=orders):
     asked, flagged, missed = [], [], []
     gap = 0
-    for key, spoken, draft, usual, price, score in orders:
+    for key, spoken, draft, usual, price, score in rows:
         # Only fields available before the shopper reviews the cart.
         uncertain = Decimal(score) < Decimal("0.80")
         unusual = abs(draft - usual) * price >= cutoff

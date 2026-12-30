@@ -1,5 +1,19 @@
 # Return Lens
 
+Rank products by expected fit returns at the planned sales volume. Weight controls how many additional units at a ten percent prior return rate are included. Set it to zero for the raw rate.
+
+Open [review.html](review.html) from the extracted repository to edit records and export results. Use [example.json](example.json) for the input format. The sample is fictional.
+
+For batch processing, use Node.js 20 or later.
+
+```sh
+node analyze.js example.json > report.json
+node test.cjs
+```
+
+The optional second argument sets prior units (0 to 100000, default 100).
+
+
 ## Where would better sizing information help most?
 
 One jacket sells thousands of units. A smaller collection has a much higher return rate. The merchandising team can rewrite only a few product pages this week.

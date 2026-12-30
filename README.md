@@ -6,6 +6,10 @@
 
 My work in automotive testing taught me to ask what a passing test actually proves. I keep coming back to that question in product work. A speech model can be confident and still order the wrong quantity. A bank can confirm a debit while the bill is still unpaid.
 
+## Standalone repositories
+
+[AutoPulse](https://github.com/krsatyam90/autopulse) · [Before the Fork](https://github.com/krsatyam90/before-the-fork) · [ClearTrace](https://github.com/krsatyam90/cleartrace) · [EvalOps](https://github.com/krsatyam90/evalops) · [Fifteen or Fifty](https://github.com/krsatyam90/fifteen-or-fifty) · [Forecast Bench](https://github.com/krsatyam90/forecast-bench) · [FX Atlas](https://github.com/krsatyam90/fx-atlas) · [Mixcheck](https://github.com/krsatyam90/mixcheck) · [Queue Sense](https://github.com/krsatyam90/queue-sense) · [Vehicle Recalls](https://github.com/krsatyam90/recalls)
+
 ## Where to start
 
 | Study | My decision | How to check it |
@@ -61,7 +65,7 @@ With capacity for 50 reviews, the model identified 34 repeat attempts versus 19 
 | [ClearTrace](projects/cleartrace) | Which unresolved payments should an analyst review first? | Offline demo, SQL, simulated model comparison |
 | [AutoPulse AI](projects/autopulse) | Which infotainment issues should block a release? | Local prototype, synthetic telemetry, API tests |
 | [FX Atlas](projects/fx-atlas) | When should a research tool withhold a signal? | Paper simulation, data checks, no broker execution |
-| [EvalOps](projects/evalops) | When is an AI release ready? | Interactive concept and evaluation plan |
+| [EvalOps](projects/evalops) | When is an AI release ready? | Paired evaluation tool and release checks |
 | [CareerBridge AI](projects/careerbridge) | What work sample would demonstrate a missing skill? | Interactive evidence planner and proposed experiment |
 | [First Task](projects/firsttask) | Can a new worker learn a transcription task in Odia? | Odia practice and usability plan |
 
@@ -69,7 +73,7 @@ With capacity for 50 reviews, the model identified 34 repeat attempts versus 19 
 
 [Read the seven visual studies in one PDF](Portfolio-Field-Studies.pdf) · [Download the portfolio](https://github.com/krsatyam90/product-portfolio/archive/refs/heads/main.zip)
 
-Each simulation lets you change two assumptions and inspect the individual records. The results come from fictional examples. Each folder includes a standalone demo, a test and a three-page case study.
+Open `review.html` in each folder to import your own JSON records, or run `node analyze.js example.json` to generate a report. Each simulation lets you change two assumptions and inspect the individual records. The results come from fictional examples. Each folder includes a standalone demo, a test and a three-page case study.
 
 | Study | Decision | Visual |
 | --- | --- | --- |

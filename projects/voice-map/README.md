@@ -1,5 +1,19 @@
 # Voice Map
 
+Each row is one message. Pick the next theme that reaches the most additional accounts, ignoring repeat messages. Ties are alphabetical. This is a greedy selection, so it can miss the best combination. Use anonymous account IDs.
+
+Open [review.html](review.html) from the extracted repository to edit records and export results. Use [example.json](example.json) for the input format. The sample is fictional.
+
+For batch processing, use Node.js 20 or later.
+
+```sh
+node analyze.js example.json > report.json
+node test.cjs
+```
+
+The optional second argument sets theme slots (1 to 100, default 2).
+
+
 ## Is the loudest issue the most widespread?
 
 A repeated complaint travels from chat to email and then to a ticket. It appears three times in the export. The operations lead wants to hear from more customers.

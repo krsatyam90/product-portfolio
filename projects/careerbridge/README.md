@@ -1,25 +1,18 @@
-# CareerBridge AI
+# CareerBridge
 
-**Career transitions · Independent concept study**
+Plan work samples within an hours budget. Each uncovered skill has a priority and an estimated effort. The planner maximizes the sum of priorities. A filled evidence field means you already have a sample. It does not verify its quality.
 
-What can a candidate actually show an employer when a role asks for unfamiliar skills?
+Open [review.html](review.html) from the extracted repository to edit records and export results. Use [example.json](example.json) for the input format. The sample is fictional.
 
-```mermaid
-flowchart LR
- A["Role requirements"] --> B["Map existing evidence"] --> C["Choose one work sample"]
- style A fill:#ffe59e,color:#261f15,stroke:#885724
- style B fill:#ffceb9,color:#261f15,stroke:#9b3e1b
- style C fill:#29231c,color:#ffffff,stroke:#29231c
+For batch processing, use Node.js 20 or later.
+
+```sh
+node analyze.js example.json > report.json
+node test.cjs
 ```
 
-## Proposed validation
+The optional second argument sets hours (1 to 168, default 8).
 
-Ask candidates to compare a course list with one suggested project. Have a blinded reviewer score the work against a predefined rubric.
-
-## Decision rule and guardrails
-
-Count completed and independently accepted work samples per eligible participant. Check for time burden and unfair recommendations.
-
-## Try it
+## Walkthrough
 
 Download [index.html](index.html) and open it locally. Edit the role description and work sample. The planner compares supported terms and suggests an evidence task. It cannot verify qualifications.

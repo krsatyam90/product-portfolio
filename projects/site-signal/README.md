@@ -1,5 +1,19 @@
 # Site Signal
 
+Pool labelled counts by site and flag sites below the review threshold. Always review the denominator. This descriptive comparison is unsuitable for clinical decisions.
+
+Open [review.html](review.html) from the extracted repository to edit records and export results. Use [example.json](example.json) for the input format. The sample is fictional.
+
+For batch processing, use Node.js 20 or later.
+
+```sh
+node analyze.js example.json > report.json
+node test.cjs
+```
+
+The optional second argument sets accuracy floor (%) (0 to 100, default 85).
+
+
 ## Can an average hide a struggling site?
 
 A quality lead is reviewing a model update across three sites. The largest site supplies most of the labels and dominates the headline result.
