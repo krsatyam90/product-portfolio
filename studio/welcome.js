@@ -5,14 +5,17 @@
   const subtitle = byId('spoken');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   const captions = [
-    [0, 'Welcome to my little corner of the world. I’m Satyam.'],
-    [4, 'Here’s a puzzle for you.'],
-    [5.3, 'How can more people start using a product, while every group does worse?'],
-    [10.8, 'Open Mixcheck to find out.'],
-    [12.6, 'Or pick a story below, and see how I think through a product decision.']
+    [0, 'Hey, welcome! I’m Kumar Satyam Tanti.'],
+    [2.8, 'My journey started with aeronautical engineering,'],
+    [6.5, 'took me through artificial intelligence,'],
+    [8.7, 'and eventually brought me into the world of product management.'],
+    [12.6, 'I’ve always been curious about why people face certain problems'],
+    [16.5, 'and how technology can make their lives a little easier.'],
+    [20, 'Here, you’ll discover what I’ve built, how I think,'],
+    [24.3, 'and the problems I love solving.']
   ];
-  // Speech energy sampled every 50 ms. No microphone or audio permissions needed.
-  const envelope = '0000011430012221012222111011001211111100101210000000000000021101100000000000000000000002641200220000000000000000000000222101121122200010000000111000110010000021000000000000001210011001100012100002100133200000000000000000033002112000021001011110100000000001220011110012121111111000000121112211122210011000011100011100111110000000000000000000';
+  // One mouth pose for each 50 ms of recorded audio.
+  const envelope = '000000133331000233332133310000000000233332133102333210000012333233333311233323213200000000133233322233333312333322000000000000133113331112333313313213333212321332100000000033332333113333213331133322312322323333331001323202322210021100000000000000000000000000002333331000000133332133333131111333333331000000000001333101002333322333311000001233323332001333320000133333321003332333222333100000013333333101321123221000000000000000000011123331000000000000033233333133333332000000000013323111333123310233311133320000000000002331113311022210000000023331100232100000000000';
   const walker = byId('walker');
   const sheet = byId('poses');
   const stillPose = byId('portrait');
@@ -107,7 +110,7 @@
       player.play().catch(err => { if (err.name !== 'AbortError') fallback(); });
     }
   };
-  document.addEventListener('visibilitychange', () => { if (document.hidden) player.pause(); });
+
   reduce.addEventListener('change',refresh);
   const dust = document.querySelector('.scene .dust');
   for(let i=0;i<40;i++) {
@@ -115,6 +118,16 @@
     spark.style.cssText = 'left:'+(38+i*37%60)+'%;top:'+(12+i*47%85)+'%;animation-delay:'+i*.04+'s';
     dust.append(spark);
   }
+  const recordings = Array.from(document.querySelectorAll('audio'));
+  for (const track of recordings) {
+    track.addEventListener('play', () => {
+      recordings.forEach(other => { if (other !== track) other.pause(); });
+    });
+  }
+  document.querySelector('.choices a').addEventListener('click', () => player.pause());
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) recordings.forEach(track => track.pause());
+  });
   button.disabled = false;
   refresh();
 })();

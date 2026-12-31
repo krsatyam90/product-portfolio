@@ -20,7 +20,7 @@ with sync_playwright() as api:
     assert page.locator('#greeting').evaluate('audio => audio.paused')
     page.locator('#poses').wait_for(state='visible')
     assert page.locator('#walker').evaluate("el => el.style.transform === 'translateX(0%)'")
-    assert page.locator('#poses').evaluate("el => el.naturalWidth === 2880 && el.naturalHeight === 3000")
+    assert page.locator('#poses').evaluate("el => el.naturalWidth === 1920 && el.naturalHeight === 2000")
     assert page.locator('.workdesk').evaluate("el => el.naturalWidth > 0")
     for width in (360, 768, 1440):
         page.set_viewport_size({'width':width,'height':900})
@@ -28,7 +28,7 @@ with sync_playwright() as api:
         assert page.locator('#guide').is_visible()
         assert page.locator('#listen').is_visible()
     page.get_by_role('button', name='Read welcome').click()
-    assert 'Mixcheck' in page.inner_text('#spoken')
+    assert 'aeronautical engineering' in page.inner_text('#spoken')
     assert page.locator('#greeting').evaluate('audio => audio.paused')
     page.get_by_role('button', name='Close transcript').click()
     assert page.locator('#spoken').is_hidden()
@@ -40,6 +40,12 @@ with sync_playwright() as api:
     page.click('#listen')
     page.locator('#greeting').evaluate('audio => audio.currentTime=audio.duration-0.2')
     page.get_by_text('Replay welcome', exact=False).first.wait_for()
+    clips = page.locator('.voice-note audio')
+    assert clips.count() == 3
+    for clip in clips.all():
+        clip.evaluate('el => el.play()')
+        assert clip.evaluate('el => !el.paused && el.duration > 8')
+        assert page.locator('audio').evaluate_all('els => els.filter(el => !el.paused).length === 1')
     page.emulate_media(reduced_motion='no-preference')
     page.set_viewport_size({'width':390,'height':850})
     page.reload()
