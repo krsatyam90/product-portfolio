@@ -79,12 +79,12 @@
     }
     host.style.transform = 'translateX(calc(-50% + '+x+'px)) scaleX('+(moving && elapsed < 1.1 ? -1 : 1)+')';
     cast.style.transform = 'translate('+(-(pose%8)*12.5)+'%,'+(-Math.floor(pose/8)*20)+'%)';
-    const line = lines[index].filter(c => c[0] <= t).at(-1)[1];
+    const line = lines[index].filter(c => c[0] <= t).at(-1)?.[1] ?? lines[index][0][1];
     if(caption.textContent !== line) caption.textContent = line;
     progress.forEach((el,i) => el.style.setProperty('--done',(i < index ? 100 : i > index ? 0 : 100*t/lengths[i])+'%'));
   }
   function frame(now){
-    const dt = Math.min(.2,(now-previous)/1000);
+    const dt = Math.max(0,Math.min(.2,(now-previous)/1000));
     previous = now;
     if (!paused && !away && !ended && !pending){
       const clip = audio[index];
