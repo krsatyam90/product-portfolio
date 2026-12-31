@@ -55,3 +55,6 @@ body:not(.browsing) .floatask{display:none}
 #top .chapters article a:focus-visible,#top button:focus-visible{outline:3px solid #5b4632}
 @media(max-width:760px){#top h1 em{display:inline}}
 @media(max-width:420px){#top .chapters article:nth-child(2) h2{font-size:35px}}
+#top .chapters{overflow:clip;overflow-clip-margin:4px}
+@media(max-width:760px){#top .chapters{height:35%}}
+@media(max-height:720px) and (min-width:761px){#top h1,#top h2{font-size:min(6vw,10svh)}#top article p{font-size:17px}}

@@ -23,7 +23,8 @@ with sync_playwright() as api:
     assert page.locator('.identity img').evaluate('img=>img.naturalWidth===1157')
     for width in (360, 768, 1440):
         page.set_viewport_size({'width':width,'height':900})
-        assert page.locator('#top').evaluate('s => s.scrollWidth <= s.clientWidth')
+        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+        assert page.locator('.chapters .current').evaluate('el => el.getBoundingClientRect().right <= innerWidth && el.getBoundingClientRect().left >= 0')
         assert page.locator('#host').is_visible()
     page.click('#sound')
     page.wait_for_function('document.querySelector("#top audio").currentTime > .1')
