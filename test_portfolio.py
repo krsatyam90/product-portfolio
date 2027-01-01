@@ -14,7 +14,18 @@ with sync_playwright() as api:
     def open_demo(path):
         page.goto((ROOT/path).as_uri())
         assert not errors, errors
-    open_demo('index.html')
+    # Simulate Windows opening just index.html out of a compressed folder.
+    from tempfile import TemporaryDirectory
+    from shutil import copyfile
+    single = TemporaryDirectory()
+    entry = Path(single.name) / "index.html"
+    copyfile(ROOT / "index.html", entry)
+    page.context.set_offline(True)
+    page.goto(entry.as_uri())
+    assert page.locator('#top .chapters article:visible').count() == 1
+    assert page.locator('#top').evaluate("e => getComputedStyle(e).position === 'relative'")
+    assert page.locator('#top audio').evaluate_all("els => els.every(e => e.src.startsWith('data:audio/'))")
+    assert page.locator('img').evaluate_all("els => els.every(e=>e.src.startsWith('data:image/'))")
     page.emulate_media(reduced_motion='reduce')
     page.reload()
     assert page.locator('#top audio').count() == 4
@@ -37,11 +48,16 @@ with sync_playwright() as api:
     page.set_viewport_size({'width':390,'height':850})
     isolated = browser.new_page(viewport={'width':390,'height':850})
     isolated.add_init_script("HTMLMediaElement.prototype.play=()=>Promise.reject(new DOMException('Blocked','NotAllowedError'))")
-    isolated.goto((ROOT/'index.html').as_uri())
+    isolated.context.set_offline(True)
+    isolated.goto(entry.as_uri())
     isolated.get_by_text('Unmute', exact=True).wait_for(timeout=4000)
     isolated.wait_for_function('document.querySelector("#host").getBoundingClientRect().x < innerWidth',timeout=4000)
     isolated.wait_for_function('document.querySelector("#top").dataset.scene === "1"',timeout=35000)
     isolated.close()
+    page.context.set_offline(False)
+    assert not errors, errors
+    open_demo('index.html')
+    single.cleanup()
     assert not errors, errors
     before=page.inner_text('#evalResult')
     page.fill('#evTarget','100')

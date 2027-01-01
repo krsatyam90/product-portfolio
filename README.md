@@ -37,7 +37,7 @@ Open `review.html` inside any of these folders to use your own JSON records. Eac
 
 ## Run locally
 
-Extract the ZIP and open [index.html](index.html) in a browser. Keep `studio/` and `projects/` beside it. The introduction, résumé and portfolio search work offline. Public data lookups need internet access. AutoPulse and FX Atlas have separate server setup instructions in their repositories.
+[Open the portfolio](https://krsatyam90.github.io/product-portfolio/) or save [index.html](index.html) and open it by itself in a browser. The tour, images and four recordings are embedded. If the browser starts silently, choose Unmute. Project demos open online from the downloaded page. The introduction, résumé and portfolio search work offline. Public data lookups need internet access. AutoPulse and FX Atlas have separate server setup instructions in their repositories.
 
 To try a command-line example with Node.js 20 or later, run the following from the portfolio root.
 

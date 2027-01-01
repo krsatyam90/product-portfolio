@@ -65,7 +65,29 @@
     play();
     paint();
   }
+  const intro = slides[0].querySelector('h1');
+  const introCopy = slides[0].querySelector('p');
+  const beats = [
+    [0, intro.innerHTML, introCopy.textContent],
+    [3.1, 'It began with <em>aircraft.</em>', 'I studied aeronautical engineering before moving into AI.'],
+    [9.2, 'Why <em>product?</em>', 'I wanted to understand which problems were worth solving.'],
+    [19.9, 'Inside <em>my work.</em>', 'Aircraft drawings, voice orders and the decisions behind them.']
+  ];
+  let activeBeat = -1;
   function paint(){
+    if (index === 0) {
+      const beat = beats.filter(row => row[0] <= t).length - 1;
+      if (beat !== activeBeat) {
+        activeBeat = beat;
+        intro.innerHTML = beats[beat][1];
+        introCopy.textContent = beats[beat][2];
+        if (!motion.matches && beat) {
+          [intro,introCopy].forEach(el => el.animate(
+            [{opacity:0,transform:'translateX(28px)'},{opacity:1,transform:'translateX(0)'}],
+            {duration:580,easing:'ease-out'}));
+        }
+      }
+    }
     const elapsed = lengths[index] - t;
     const entrance = index === 0 ? 2 : 1.1;
     const moving = !motion.matches && (t < entrance || elapsed < 1.1);
@@ -73,7 +95,8 @@
     if (!motion.matches){
       if (moving){
         pose = Math.floor(t*16)%16;
-        x = t < entrance ? (1-t/entrance)*root.clientWidth*.61 : (1-elapsed/1.1)*root.clientWidth*.61;
+        const distance = (root.clientWidth < 761 ? .54 : .36) * root.clientWidth;
+        x = t < entrance ? (1-t/entrance)*distance : (1-elapsed/1.1)*distance;
       } else if (index === 0 && t < 2.85) pose = 22+Math.floor((t-2)*15);
       else pose = t%3.7 < .11 ? 39 : [36,35,37,38][Number(speech[index][Math.floor(t*20)] || 0)];
     }
